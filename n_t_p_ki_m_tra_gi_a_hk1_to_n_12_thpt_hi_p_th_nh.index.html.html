@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập & Kiểm tra Giữa HK1 – Toán 12 (THPT Hiệp Thành)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1 },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#f3f6fb;
+  --panel:#ffffff;
+  --ink:#182132;
+  --muted:#5a657a;
+  --accent:#2563eb;
+  --accent-soft:#eff4ff;
+  --danger:#dc2626;
+  --danger-soft:#fef2f2;
+  --ok:#059669;
+  --ok-soft:#ecfdf5;
+  --warn:#d97706;
+  --warn-soft:#fffbeb;
+  --line:#dde4f0;
+  --radius:14px;
+  --shadow:0 4px 16px rgba(24,33,50,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+  min-height:100vh;
+}
+header{
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  padding:14px 20px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:0 2px 10px rgba(24,33,50,0.04);
+}
+.header-inner{
+  max-width:1360px;
+  margin:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand h1{font-size:1.18rem;color:var(--ink);letter-spacing:-0.01em}
+.brand .tag{font-size:0.82rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab-btn{
+  border:1px solid var(--line);
+  background:#f8fafc;
+  color:var(--ink);
+  padding:8px 13px;
+  border-radius:10px;
+  font:inherit;
+  font-size:0.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s;
+}
+.tab-btn:hover{background:var(--accent-soft);border-color:#bfdbfe}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #93c5fd;
+  outline-offset:2px;
+}
+
+#mjNotice{
+  display:none;
+  max-width:1360px;
+  margin:10px auto 0;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--warn-soft);
+  color:#92400e;
+  border:1px solid #fde68a;
+  font-size:0.86rem;
+}
+
+.container{max-width:1360px;margin:auto;padding:16px}
+.view{display:none}
+.view.active{display:block}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+.grid-exam{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 310px;
+  gap:16px;
+  align-items:start;
+}
+.sticky-side{position:sticky;top:86px;display:flex;flex-direction:column;gap:12px}
+
+.student-bar{
+  display:grid;
+  grid-template-columns:1fr 140px 140px auto;
+  gap:10px;
+  align-items:end;
+  margin-bottom:14px;
+}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:0.8rem;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:8px 10px;
+  font:inherit;
+  font-size:0.9rem;
+  background:#fff;
+  color:var(--ink);
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:9px 14px;
+  font:inherit;
+  font-size:0.88rem;
+  font-weight:600;
+  cursor:pointer;
+  background:var(--accent);
+  color:#fff;
+  transition:opacity .15s, transform .05s;
+}
+button:hover{opacity:0.93}
+button:active{transform:scale(0.99)}
+button.secondary{background:#e7edf7;color:var(--ink)}
+button.success{background:var(--ok);color:#fff}
+button.danger{background:var(--danger);color:#fff}
+button.outline{background:#fff;color:var(--accent);border:1px solid #bfdbfe}
+button:disabled{opacity:0.5;cursor:not-allowed}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:18px 0 10px;
+  padding:8px 12px;
+  background:var(--accent-soft);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  font-size:0.96rem;
+  font-weight:700;
+  color:#1e3a8a;
+}
+.section-title small{font-weight:500;color:var(--muted);font-size:0.8rem}
+
+.q-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  scroll-margin-top:96px;
+}
+.q-card.correct-card{border-color:#6ee7b7;background:#f7fefb}
+.q-card.wrong-card{border-color:#fca5a5;background:#fffafa}
+.q-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:8px;
+}
+.q-num{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.q-badge{
+  font-size:0.74rem;
+  padding:2px 8px;
+  border-radius:999px;
+  font-weight:600;
+  background:#eef2ff;
+  color:#3730a3;
+}
+.q-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.q-badge.bad{background:var(--danger-soft);color:var(--danger)}
+.q-badge.mid{background:var(--warn-soft);color:#b45309}
+.q-text{font-size:0.96rem;margin-bottom:10px}
+.q-fig{
+  margin:10px auto;
+  max-width:440px;
+  background:#fcfdff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px;
+  text-align:center;
+}
+.q-fig svg{width:100%;height:auto;display:block;margin:auto}
+.q-fig figcaption{font-size:0.78rem;color:var(--muted);margin-top:4px}
+
+.opts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.opt{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  cursor:pointer;
+  transition:all .12s;
+  font-size:0.93rem;
+}
+.opt:hover{border-color:#93c5fd;background:#f8fbff}
+.opt.selected{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.opt-correct{border-color:var(--ok);background:var(--ok-soft);color:#065f46;font-weight:600}
+.opt.opt-wrong{border-color:var(--danger);background:var(--danger-soft);color:#991b1b}
+.opt input{accent-color:var(--accent)}
+.opt-key{
+  width:24px;height:24px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#eef2f7;font-size:0.82rem;font-weight:700;flex-shrink:0;
+}
+.opt.selected .opt-key{background:var(--accent);color:#fff}
+.opt.opt-correct .opt-key{background:var(--ok);color:#fff}
+.opt.opt-wrong .opt-key{background:var(--danger);color:#fff}
+
+.tf-table{width:100%;border-collapse:collapse;font-size:0.92rem;margin-top:6px}
+.tf-table th,.tf-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:middle}
+.tf-table th{background:#f8fafc;font-size:0.82rem;color:var(--muted)}
+.tf-table td.tf-choice{width:68px;text-align:center}
+.tf-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  padding:5px 8px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  font-weight:700;
+  font-size:0.82rem;
+  color:var(--muted);
+}
+.tf-pill.sel-d{background:var(--ok);color:#fff;border-color:var(--ok)}
+.tf-pill.sel-s{background:var(--danger);color:#fff;border-color:var(--danger)}
+.tf-row-ok td:first-child{border-left:4px solid var(--ok)}
+.tf-row-bad td:first-child{border-left:4px solid var(--danger)}
+
+.short-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.short-input{
+  width:180px;
+  padding:8px 12px;
+  border:2px solid var(--line);
+  border-radius:10px;
+  font:inherit;
+  font-weight:700;
+  font-size:1rem;
+  text-align:center;
+}
+.short-input:focus{border-color:var(--accent);outline:none}
+
+.sol-box{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#f0fdf4;
+  border:1px solid #bbf7d0;
+  font-size:0.9rem;
+}
+.sol-box.hint-box{background:#eff6ff;border-color:#bfdbfe}
+.sol-box b.lbl{color:#047857}
+.sol-box.hint-box b.lbl{color:#1d4ed8}
+
+.timer-box{
+  text-align:center;
+  padding:12px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  border:1px solid #bfdbfe;
+}
+.timer-box small{display:block;color:var(--muted);font-size:0.78rem;font-weight:600}
+.timer-val{font-size:1.75rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:0.03em}
+.timer-val.urgent{color:var(--danger)}
+
+.nav-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+.nav-item{
+  padding:6px 0;
+  border-radius:7px;
+  font-size:0.78rem;
+  font-weight:700;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  cursor:pointer;
+  text-align:center;
+}
+.nav-item.done{background:#dbeafe;border-color:#93c5fd;color:#1e40af}
+.nav-item.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav-item.bad{background:var(--danger);border-color:var(--danger);color:#fff}
+.nav-item.mid{background:var(--warn);border-color:var(--warn);color:#fff}
+.nav-group-lbl{font-size:0.76rem;font-weight:700;color:var(--muted);margin-top:8px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.kpi{
+  background:#f8fafc;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+.kpi small{display:block;color:var(--muted);font-size:0.78rem}
+.kpi b{font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.kpi.ok b{color:var(--ok)}
+
+.code-box{
+  background:#0f172a;
+  color:#e2e8f0;
+  padding:10px 12px;
+  border-radius:10px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:0.78rem;
+  word-break:break-all;
+  max-height:110px;
+  overflow:auto;
+  margin-top:8px;
+}
+
+.sim-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  gap:16px;
+  align-items:start;
+}
+.stage{
+  position:relative;
+  height:min(74vh,600px);
+  min-height:380px;
+  padding:0;
+  overflow:hidden;
+}
+.stage canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  border-radius:var(--radius);
+  background:#fcfdff;
+  touch-action:none;
+  cursor:crosshair;
+}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:0.88rem;font-weight:600}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.ctrl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.readout div{background:#f1f5ff;border-radius:10px;padding:8px;min-width:0}
+.readout small{display:block;color:var(--muted);font-size:0.76rem}
+.readout b{font-variant-numeric:tabular-nums;font-size:0.96rem}
+
+.table-wrap{overflow-x:auto;margin-top:10px}
+table.data{width:100%;border-collapse:collapse;font-size:0.85rem;min-width:680px}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+table.data th{background:#f1f5f9;font-weight:700;color:#334155}
+table.data td.left{text-align:left}
+.detail-chip{
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:6px;
+  margin:1px;
+}
+.detail-chip.ok{background:var(--ok-soft);color:#065f46}
+.detail-chip.bad{background:var(--danger-soft);color:#991b1b}
+.detail-chip.mid{background:var(--warn-soft);color:#92400e}
+
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pill-filter{
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  font-size:0.84rem;
+  font-weight:600;
+  cursor:pointer;
+}
+.pill-filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.notice{
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:0.86rem;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  color:#1e3a8a;
+  margin-bottom:12px;
+}
+.notice.warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#0f172a;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:0.88rem;
+  font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,0.22);
+  opacity:0;
+  pointer-events:none;
+  transition:all .2s;
+  z-index:100;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.modal-bg{
+  position:fixed;inset:0;background:rgba(15,23,42,0.45);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:80;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:540px;width:100%;
+  padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.2);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:10px;font-size:1.1rem}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+.note{font-size:0.82rem;color:var(--muted)}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+@media (max-width:960px){
+  .grid-exam,.sim-grid{grid-template-columns:1fr}
+  .sticky-side{position:static}
+  .student-bar{grid-template-columns:1fr 1fr}
+  .student-bar button{grid-column:1/-1}
+  .opts{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .stage{height:58vh;min-height:320px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Ôn tập & Kiểm tra Giữa HK1 – Toán 12</h1>
+      <span class="tag">THPT Hiệp Thành (Cà Mau) · Năm học 2026–2027 · GDPT 2018 · Thời gian: 90 phút</span>
+    </div>
+    <nav class="tabs" aria-label="Chuyển chế độ">
+      <button class="tab-btn active" data-tab="exam">📝 Làm bài kiểm tra</button>
+      <button class="tab-btn" data-tab="practice">📚 Ôn tập tự luyện</button>
+      <button class="tab-btn" data-tab="sim">📈 Khám phá hàm số</button>
+      <button class="tab-btn" data-tab="teacher">👩‍🏫 Giáo viên</button>
+    </nav>
+  </div>
+</header>
+
+<p id="mjNotice">Không tải được bộ hiển thị công thức MathJax (cần mạng). Ứng dụng vẫn hoạt động bình thường; công thức tạm hiển thị dạng mã TeX.</p>
+
+<main class="container">
+  <!-- ================= TAB 1: EXAM ================= -->
+  <section id="view-exam" class="view active">
+    <div class="card student-bar">
+      <div class="field">
+        <label for="stName">Họ và tên học sinh</label>
+        <input type="text" id="stName" placeholder="Ví dụ: Nguyễn Minh Anh">
+      </div>
+      <div class="field">
+        <label for="stClass">Lớp</label>
+        <input type="text" id="stClass" placeholder="Ví dụ: 12A1">
+      </div>
+      <div class="field">
+        <label for="stId">Mã HS / STT</label>
+        <input type="text" id="stId" placeholder="Ví dụ: 05">
+      </div>
+      <button id="btnStartExam">▶ Bắt đầu tính giờ</button>
+    </div>
+
+    <div id="examResultBanner" class="card" style="margin-bottom:14px;display:none"></div>
+
+    <div class="grid-exam">
+      <div id="examQuestions"></div>
+
+      <aside class="sticky-side">
+        <div class="card">
+          <div class="timer-box">
+            <small id="timerLabel">THỜI GIAN CÒN LẠI</small>
+            <div class="timer-val" id="timerVal">90:00</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-top:10px;color:var(--muted)">
+            <span>Đã trả lời: <b id="answeredCount" style="color:var(--ink)">0/22</b></span>
+            <span id="examStatusTxt">Chưa nộp bài</span>
+          </div>
+          <div class="nav-group-lbl">Phần I – Trắc nghiệm (0,25đ/câu)</div>
+          <div class="nav-grid" id="navP1"></div>
+          <div class="nav-group-lbl">Phần II – Đúng / Sai (tối đa 1đ/câu)</div>
+          <div class="nav-grid" id="navP2"></div>
+          <div class="nav-group-lbl">Phần III – Trả lời ngắn (0,5đ/câu)</div>
+          <div class="nav-grid" id="navP3"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+            <button id="btnSubmitExam" class="success">✓ Nộp bài & Chấm điểm</button>
+            <button id="btnResetExam" class="secondary">↺ Làm lại đề mới</button>
+          </div>
+          <p class="note" style="margin-top:10px">Thang điểm GDPT 2018: Phần I (3,0 đ) + Phần II (4,0 đ) + Phần III (3,0 đ) = <b>10,0 điểm</b>. Bài làm được lưu tự động trên máy.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: PRACTICE ================= -->
+  <section id="view-practice" class="view">
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <h2 style="font-size:1.06rem">Chế độ ôn tập từng câu</h2>
+          <p class="note">Chọn đáp án để biết ngay đúng/sai, xem gợi ý và lời giải chi tiết không giới hạn thời gian.</p>
+        </div>
+        <button id="btnResetPractice" class="secondary">↺ Xoá lựa chọn ôn tập</button>
+      </div>
+      <div class="filter-bar" style="margin-top:12px;margin-bottom:0">
+        <button class="pill-filter active" data-pfilter="all">Tất cả (22 câu)</button>
+        <button class="pill-filter" data-pfilter="p1">Phần I – Trắc nghiệm (12)</button>
+        <button class="pill-filter" data-pfilter="p2">Phần II – Đúng/Sai (4)</button>
+        <button class="pill-filter" data-pfilter="p3">Phần III – Trả lời ngắn (6)</button>
+      </div>
+    </div>
+    <div id="practiceQuestions"></div>
+  </section>
+
+  <!-- ================= TAB 3: INTERACTIVE STEM SIMULATION ================= -->
+  <section id="view-sim" class="view">
+    <div class="sim-grid">
+      <div class="card stage" id="simStage">
+        <canvas id="simCanvas" aria-label="Đồ thị tương tác khảo sát hàm số trong đề kiểm tra"></canvas>
+      </div>
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <h2 style="font-size:1rem;margin-bottom:8px">Chọn bài toán trong đề để khám phá</h2>
+          <div class="field" style="margin-bottom:12px">
+            <label for="simFunc">Hàm số / mô hình</label>
+            <select id="simFunc">
+              <option value="p1c1">Phần I – Câu 1: y = x³ − 3x² + 2</option>
+              <option value="p1c5">Phần I – Câu 5: y = x² / (x − 1)</option>
+              <option value="p1c6">Phần I – Câu 6: y = x³ − 3x − 1</option>
+              <option value="p1c10">Phần I – Câu 10: y = (2x + 1) / (x − 1)</option>
+              <option value="p2c1">Phần II – Câu 1: y = −x³ + 3x² + 1</option>
+              <option value="p2c4">Phần II – Câu 4: y = (x² − 2x + 2) / (x − 1)</option>
+              <option value="p3c1">Phần III – Câu 1: Diện tích hộp S(x) = x² + 432/x</option>
+              <option value="p3c4">Phần III – Câu 4: Vận tốc v(t) = −3t² + 12t + 15</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="simX">Hoành độ điểm $x$ (hoặc kéo trực tiếp trên đồ thị)</label>
+            <output id="simXv">0,00</output>
+            <input type="range" id="simX" min="-3" max="4" step="0.02" value="0.5">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:0.88rem;margin:8px 0">
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="chkAsym" checked> Hiện tiệm cận đứng / ngang / xiên</label>
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="chkTang" checked> Hiện tiếp tuyến tại điểm $(x; f(x))$</label>
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="chkExt" checked> Đánh dấu cực trị / giá trị tối ưu</label>
+          </div>
+          <div class="readout">
+            <div><small>Giá trị hàm $f(x)$</small><b id="simY">–</b></div>
+            <div><small>Đạo hàm $f'(x)$</small><b id="simDY">–</b></div>
+            <div><small>Tính đơn điệu tại $x$</small><b id="simMono">–</b></div>
+            <div><small id="simExtraLbl">Tiệm cận / Tối ưu</small><b id="simExtra" style="font-size:0.84rem">–</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:0.96rem;margin-bottom:6px">Biểu thức & nhận xét</h2>
+          <div id="simInfo" style="font-size:0.88rem"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: TEACHER DASHBOARD ================= -->
+  <section id="view-teacher" class="view">
+    <div id="teacherLock" class="card" style="max-width:440px;margin:28px auto;text-align:center">
+      <h2 style="margin-bottom:6px">🔒 Khu vực dành cho Giáo viên</h2>
+      <p class="note" style="margin-bottom:14px">Nhập mã PIN để xem bảng điểm, kiểm tra chi tiết từng câu của học sinh và xuất file CSV. (PIN mặc định: <b>1234</b>)</p>
+      <div class="field" style="margin-bottom:10px;text-align:left">
+        <label for="pinInput">Mã PIN giáo viên</label>
+        <input type="password" id="pinInput" placeholder="Nhập 1234" autocomplete="off">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button id="btnUnlockTeacher">Mở bảng quản lý</button>
+      </div>
+      <p id="pinError" class="note" style="color:var(--danger);margin-top:8px;display:none">Mã PIN chưa đúng. Thử lại nhé!</p>
+    </div>
+
+    <div id="teacherPanel" style="display:none">
+      <div class="notice warn">
+        <b>Lưu ý rà soát chuyên môn (Câu 5 – Phần I):</b> Bảng đáp án trong file PDF gốc ghi <b>5.D</b> ($y = \dfrac{x^2-2x}{x-1}$), tuy nhiên hình vẽ in trên trang 1 &amp; trang 8 thực tế là đồ thị của hàm số $y = \dfrac{x^2}{x-1}$ (<b>phương án C</b>: đi qua $O(0;0)$, cực tiểu tại $(2;4)$, tiệm cận đứng $x=1$, tiệm cận xiên $y=x+1$). Web này đã vẽ chuẩn SVG theo hình gốc PDF và chấm theo <b>đáp án đúng toán học là C</b> (có ghi chú đối chiếu trong lời giải).
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 style="font-size:1.1rem">Bảng theo dõi kết quả kiểm tra</h2>
+            <p class="note">Xem trực tiếp các bài nộp trên thiết bị này, hoặc dán <b>Mã bài nộp</b> học sinh gửi qua Zalo/tin nhắn để chấm và tổng hợp chung.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button id="btnExportCSV" class="success">⬇ Xuất CSV (Excel)</button>
+            <button id="btnSeedDemo" class="outline">＋ Nạp 2 bài mẫu</button>
+            <button id="btnClearSubs" class="danger">🗑 Xoá tất cả</button>
+            <button id="btnLockTeacher" class="secondary">🔒 Khoá</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><small>Tổng số bài nộp</small><b id="kpiTotal">0</b></div>
+          <div class="kpi"><small>Điểm trung bình</small><b id="kpiAvg">–</b></div>
+          <div class="kpi ok"><small>Điểm cao nhất</small><b id="kpiMax">–</b></div>
+          <div class="kpi"><small>Điểm thấp nhất</small><b id="kpiMin">–</b></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3 style="font-size:0.98rem;margin-bottom:6px">📥 Nhập bài nộp từ học sinh (không cần máy chủ)</h3>
+        <p class="note" style="margin-bottom:8px">Khi học sinh bấm <b>Nộp bài</b>, hệ thống tạo một <b>Mã bài nộp</b> duy nhất. Học sinh gửi mã đó cho giáo viên; cô/thầy dán vào ô dưới (có thể dán nhiều mã, mỗi mã 1 dòng) để kiểm tra chi tiết từng câu:</p>
+        <textarea id="importCodes" rows="3" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:0.82rem" placeholder="Dán mã bài nộp dạng GK12:... vào đây"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button id="btnImportCodes">＋ Nhập & Kiểm tra bài nộp</button>
+          <span class="note" id="importMsg"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <h3 style="font-size:0.98rem">Danh sách học sinh đã nộp</h3>
+          <input type="text" id="teacherSearch" placeholder="Tìm theo tên hoặc lớp..." style="border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit;font-size:0.86rem;min-width:200px">
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th class="left">Họ và tên</th>
+                <th>Lớp</th>
+                <th>Mã HS</th>
+                <th>Phần I<br><small>(3,0đ)</small></th>
+                <th>Phần II<br><small>(4,0đ)</small></th>
+                <th>Phần III<br><small>(3,0đ)</small></th>
+                <th>Tổng<br><small>(10,0đ)</small></th>
+                <th>Thời gian</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">Thông báo</h3>
+    <div id="modalBody" style="font-size:0.92rem"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "–";
+  const STORAGE_KEY_SUBS = "gk12_hiepthanh_subs_v1";
+  const STORAGE_KEY_DRAFT = "gk12_hiepthanh_draft_v1";
+  const EXAM_DURATION_SEC = 90 * 60;
+  const TEACHER_PIN = "1234";
+
+  function lsGet(k, fallback) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function typeset(el) {
+    if (window.MathJax && MathJax.typesetPromise && el) {
+      if (MathJax.typesetClear) MathJax.typesetClear([el]);
+      MathJax.typesetPromise([el]).catch(err => console.warn(err));
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function openModal(title, html, buttons) {
+    $("modalTitle").textContent = title;
+    $("modalBody").innerHTML = html;
+    const act = $("modalActions");
+    act.innerHTML = "";
+    buttons.forEach(b => {
+      const btn = document.createElement("button");
+      btn.textContent = b.label;
+      if (b.cls) btn.className = b.cls;
+      btn.addEventListener("click", () => {
+        if (b.close !== false) closeModal();
+        if (b.onClick) b.onClick();
+      });
+      act.appendChild(btn);
+    });
+    $("modalBg").classList.add("open");
+    typeset($("modalBody"));
+  }
+  function closeModal() { $("modalBg").classList.remove("open"); }
+  $("modalBg").addEventListener("click", e => { if (e.target === $("modalBg")) closeModal(); });
+
+  function svgPlot(opts) {
+    const {
+      w = 340, h = 250, xMin, xMax, yMin, yMax,
+      fn, asymV = [], asymH = [], asymO = [], points = [],
+      xTicks = [], yTicks = [], labelX = "x", labelY = "y",
+      caption = "", xRangeFn = null, tickOrigin = true
+    } = opts;
+    const pad = 22;
+    const sx = x => pad + (x - xMin) / (xMax - xMin) * (w - 2 * pad);
+    const sy = y => h - pad - (y - yMin) / (yMax - yMin) * (h - 2 * pad);
+    const ox = sx(0), oy = sy(0);
+    const uid = Math.random().toString(36).slice(2, 7);
+    const arrId = "arr_" + uid;
+    const clipId = "clp_" + uid;
+
+    let s = `<figure class="q-fig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${caption || 'Đồ thị hàm số'}">`;
+    s += `<defs><marker id="${arrId}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1e293b"/></marker></defs>`;
+    s += `<clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${w - 2 * pad}" height="${h - 2 * pad}"/></clipPath>`;
+
+    if (oy >= pad && oy <= h - pad) {
+      s += `<line x1="${pad - 6}" y1="${oy.toFixed(1)}" x2="${w - pad + 10}" y2="${oy.toFixed(1)}" stroke="#1e293b" stroke-width="1.3" marker-end="url(#${arrId})"/>`;
+      s += `<text x="${w - pad + 4}" y="${(oy + 14).toFixed(1)}" font-family="Times New Roman,serif" font-style="italic" font-size="13" fill="#1e293b">${labelX}</text>`;
+    }
+    if (ox >= pad && ox <= w - pad) {
+      s += `<line x1="${ox.toFixed(1)}" y1="${h - pad + 6}" x2="${ox.toFixed(1)}" y2="${pad - 10}" stroke="#1e293b" stroke-width="1.3" marker-end="url(#${arrId})"/>`;
+      s += `<text x="${(ox - 12).toFixed(1)}" y="${pad - 2}" font-family="Times New Roman,serif" font-style="italic" font-size="13" fill="#1e293b">${labelY}</text>`;
+    }
+    if (tickOrigin && ox >= pad && ox <= w - pad && oy >= pad && oy <= h - pad) {
+      s += `<text x="${(ox - 11).toFixed(1)}" y="${(oy + 13).toFixed(1)}" font-family="Times New Roman,serif" font-style="italic" font-size="12" fill="#1e293b">O</text>`;
+    }
+
+    s += `<g clip-path="url(#${clipId})">`;
+    asymV.forEach(xv => {
+      const px = sx(xv);
+      s += `<line x1="${px.toFixed(1)}" y1="${pad}" x2="${px.toFixed(1)}" y2="${h - pad}" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>`;
+    });
+    asymH.forEach(yv => {
+      const py = sy(yv);
+      s += `<line x1="${pad}" y1="${py.toFixed(1)}" x2="${w - pad}" y2="${py.toFixed(1)}" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>`;
+    });
+    asymO.forEach(line => {
+      const x1 = xMin, y1 = line.m * x1 + line.b;
+      const x2 = xMax, y2 = line.m * x2 + line.b;
+      s += `<line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>`;
+    });
+
+    const a = xRangeFn ? xRangeFn[0] : xMin;
+    const b = xRangeFn ? xRangeFn[1] : xMax;
+    const steps = 260;
+    const dx = (b - a) / steps;
+    let dPath = "";
+    let penDown = false;
+    let prevY = null;
+    for (let i = 0; i <= steps; i++) {
+      const x = a + i * dx;
+      const nearAsym = asymV.some(xv => Math.abs(x - xv) < dx * 0.65);
+      const y = fn(x);
+      if (nearAsym || !Number.isFinite(y) || Math.abs(y) > 4 * (yMax - yMin) + Math.max(Math.abs(yMin), Math.abs(yMax))) {
+        penDown = false;
+        prevY = null;
+        continue;
+      }
+      if (prevY !== null && Math.abs(y - prevY) > (yMax - yMin) * 0.75) penDown = false;
+      const px = sx(x), py = sy(y);
+      if (!penDown) { dPath += `M${px.toFixed(1)},${py.toFixed(1)}`; penDown = true; }
+      else { dPath += `L${px.toFixed(1)},${py.toFixed(1)}`; }
+      prevY = y;
+    }
+    s += `<path d="${dPath}" fill="none" stroke="#1d4ed8" stroke-width="2.1"/>`;
+
+    points.forEach(pt => {
+      const px = sx(pt.x), py = sy(pt.y);
+      if (pt.guide) {
+        if (Math.abs(pt.y) > 1e-6) s += `<line x1="${px.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,3"/>`;
+        if (Math.abs(pt.x) > 1e-6) s += `<line x1="${ox.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,3"/>`;
+      }
+      s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.8" fill="#0f172a"/>`;
+    });
+    s += `</g>`;
+
+    xTicks.forEach(t => {
+      const px = sx(t.v);
+      s += `<line x1="${px.toFixed(1)}" y1="${(oy - 2.5).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(oy + 2.5).toFixed(1)}" stroke="#1e293b" stroke-width="1"/>`;
+      const dy = t.dy !== undefined ? t.dy : 14;
+      const dxL = t.dx !== undefined ? t.dx : 0;
+      s += `<text x="${(px + dxL).toFixed(1)}" y="${(oy + dy).toFixed(1)}" text-anchor="middle" font-family="Times New Roman,serif" font-size="11.5" fill="#1e293b">${t.lbl}</text>`;
+    });
+    yTicks.forEach(t => {
+      const py = sy(t.v);
+      s += `<line x1="${(ox - 2.5).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(ox + 2.5).toFixed(1)}" y2="${py.toFixed(1)}" stroke="#1e293b" stroke-width="1"/>`;
+      const dxL = t.dx !== undefined ? t.dx : -10;
+      const dyL = t.dy !== undefined ? t.dy : 4;
+      s += `<text x="${(ox + dxL).toFixed(1)}" y="${(py + dyL).toFixed(1)}" text-anchor="end" font-family="Times New Roman,serif" font-size="11.5" fill="#1e293b">${t.lbl}</text>`;
+    });
+
+    s += `</svg>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+    return s;
+  }
+
+  function svgBBT_Cubic() {
+    return `<figure class="q-fig" style="max-width:460px"><svg viewBox="0 0 420 155" role="img" aria-label="Bảng biến thiên hàm số">
+      <rect x="8" y="8" width="404" height="139" fill="#fff" stroke="#334155" stroke-width="1.2"/>
+      <line x1="68" y1="8" x2="68" y2="147" stroke="#334155" stroke-width="1.1"/>
+      <line x1="8" y1="38" x2="412" y2="38" stroke="#334155" stroke-width="1.1"/>
+      <line x1="8" y1="68" x2="412" y2="68" stroke="#334155" stroke-width="1.1"/>
+      <g font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#1e293b">
+        <text x="38" y="28" font-style="italic">x</text>
+        <text x="98" y="28">−∞</text>
+        <text x="190" y="28">−1</text>
+        <text x="292" y="28">1</text>
+        <text x="384" y="28">+∞</text>
+        <text x="38" y="58" font-style="italic">f′(x)</text>
+        <text x="144" y="58">+</text>
+        <text x="190" y="58">0</text>
+        <text x="241" y="58">−</text>
+        <text x="292" y="58">0</text>
+        <text x="338" y="58">+</text>
+        <text x="38" y="112" font-style="italic">f(x)</text>
+        <text x="98" y="136">−∞</text>
+        <text x="190" y="88">2</text>
+        <text x="292" y="136">−2</text>
+        <text x="384" y="88">+∞</text>
+      </g>
+      <defs><marker id="bbtArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1e293b"/></marker></defs>
+      <line x1="112" y1="126" x2="177" y2="88" stroke="#1e293b" stroke-width="1.2" marker-end="url(#bbtArr)"/>
+      <line x1="202" y1="90" x2="279" y2="128" stroke="#1e293b" stroke-width="1.2" marker-end="url(#bbtArr)"/>
+      <line x1="305" y1="126" x2="371" y2="88" stroke="#1e293b" stroke-width="1.2" marker-end="url(#bbtArr)"/>
+    </svg></figure>`;
+  }
+
+  function svgOpenBox() {
+    return `<figure class="q-fig" style="max-width:260px"><svg viewBox="0 0 240 165" role="img" aria-label="Chiếc hộp hình chữ nhật không nắp đáy vuông cạnh x">
+      <polygon points="35,48 95,18 205,18 145,48" fill="#e2e8f0" stroke="none" opacity="0.65"/>
+      <line x1="35" y1="122" x2="95" y2="92" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="95" y1="92" x2="205" y2="92" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="95" y1="92" x2="95" y2="18" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <polygon points="35,48 145,48 145,122 35,122" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+      <polyline points="145,48 205,18 205,92 145,122" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+      <polyline points="35,48 95,18 205,18" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+      <text x="120" y="38" text-anchor="middle" font-size="11.5" fill="#334155">Không nắp</text>
+      <text x="90" y="138" text-anchor="middle" font-family="Times New Roman,serif" font-style="italic" font-size="13" fill="#1e293b">x</text>
+      <text x="182" y="118" text-anchor="middle" font-family="Times New Roman,serif" font-style="italic" font-size="13" fill="#1e293b">x</text>
+      <text x="215" y="60" font-family="Times New Roman,serif" font-style="italic" font-size="13" fill="#1e293b">h</text>
+    </svg></figure>`;
+  }
+
+  const FIG_Q5 = svgPlot({
+    w: 320, h: 260, xMin: -3.2, xMax: 4.5, yMin: -2.2, yMax: 7.2,
+    fn: x => (x * x) / (x - 1),
+    asymV: [1], asymO: [{ m: 1, b: 1 }],
+    points: [{ x: 0, y: 0, guide: false }, { x: 2, y: 4, guide: true }],
+    xTicks: [{ v: 1, lbl: "1", dx: 6, dy: 14 }, { v: 2, lbl: "2", dy: 14 }],
+    yTicks: [{ v: 1, lbl: "1", dx: -6 }, { v: 4, lbl: "4", dx: -6 }],
+    caption: "Đồ thị câu 5"
+  });
+
+  const FIG_Q6 = svgPlot({
+    w: 300, h: 250, xMin: -2.4, xMax: 2.6, yMin: -3.8, yMax: 2.2,
+    fn: x => x * x * x - 3 * x - 1,
+    points: [{ x: -1, y: 1, guide: true }, { x: 1, y: -3, guide: true }, { x: 0, y: -1, guide: false }],
+    xTicks: [{ v: -1, lbl: "−1", dy: 14 }, { v: 1, lbl: "1", dy: -7 }],
+    yTicks: [{ v: 1, lbl: "1", dx: 12 }, { v: -1, lbl: "−1", dx: -8 }, { v: -3, lbl: "−3", dx: -8 }],
+    caption: "Đồ thị câu 6"
+  });
+
+  const FIG_Q10 = svgPlot({
+    w: 320, h: 250, xMin: -3.5, xMax: 4.5, yMin: -3.0, yMax: 5.5,
+    fn: x => (2 * x + 1) / (x - 1),
+    asymV: [1], asymH: [2],
+    points: [{ x: 0, y: -1, guide: false }, { x: -0.5, y: 0, guide: false }],
+    xTicks: [{ v: 1, lbl: "1", dx: 7, dy: 14 }, { v: -0.5, lbl: "−½", dx: -2, dy: -8 }],
+    yTicks: [{ v: 2, lbl: "2", dx: -7 }, { v: -1, lbl: "−1", dx: -7 }],
+    caption: "Đồ thị câu 10"
+  });
+
+  const FIG_P3C4 = svgPlot({
+    w: 340, h: 240, xMin: -0.6, xMax: 5.8, yMin: -4, yMax: 32,
+    fn: t => -3 * t * t + 12 * t + 15,
+    xRangeFn: [0, 5],
+    points: [{ x: 0, y: 15, guide: false }, { x: 2, y: 27, guide: true }, { x: 5, y: 0, guide: false }],
+    xTicks: [{ v: 2, lbl: "2", dy: 14 }, { v: 5, lbl: "5", dy: 14 }],
+    yTicks: [{ v: 15, lbl: "15", dx: -6 }, { v: 27, lbl: "27", dx: -6 }],
+    labelX: "t (s)", labelY: "v(t)",
+    caption: "Đồ thị vận tốc v(t) = s′(t)"
+  });
+
+  const P1 = [
+    {
+      id: "p1_1", num: 1,
+      q: "Cho hàm số $y = x^3 - 3x^2 + 2$. Mệnh đề nào sau đây đúng?",
+      opts: [
+        "Hàm số đồng biến trên khoảng $(0;2)$.",
+        "Hàm số nghịch biến trên khoảng $(0;2)$.",
+        "Hàm số nghịch biến trên khoảng $(-\\infty;0)$.",
+        "Hàm số nghịch biến trên khoảng $(2;+\\infty)$."
+      ],
+      ans: 1,
+      hint: "Tính đạo hàm $y' = 3x^2 - 6x$ và xét dấu trên từng khoảng.",
+      sol: "Tập xác định $D = \\mathbb{R}$. Ta có $y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Với $x \\in (0;2)$ thì $y' < 0$, nên hàm số nghịch biến trên khoảng $(0;2)$."
+    },
+    {
+      id: "p1_2", num: 2,
+      q: "Đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \\dfrac{2x+1}{x-1}$ lần lượt là các đường thẳng:",
+      opts: ["$x = 2$ và $y = 1$.", "$x = 1$ và $y = 2$.", "$x = 1$ và $y = -1$.", "$x = -1$ và $y = 2$."],
+      ans: 1,
+      hint: "Với hàm $y = \\dfrac{ax+b}{cx+d}$ ($ad-bc \\ne 0$), TCĐ là $x = -\\dfrac{d}{c}$, TCN là $y = \\dfrac{a}{c}$.",
+      sol: "Ta có $\\lim\\limits_{x \\to 1^+} y = +\\infty \\Rightarrow$ tiệm cận đứng $x = 1$; $\\lim\\limits_{x \\to \\pm\\infty} y = 2 \\Rightarrow$ tiệm cận ngang $y = 2$."
+    },
+    {
+      id: "p1_3", num: 3,
+      q: "Tọa độ điểm cực đại của đồ thị hàm số $y = \\dfrac{x^2 - x + 1}{x - 1}$ là:",
+      opts: ["$(0;-1)$.", "$(-1;0)$.", "$(1;1)$.", "$(2;3)$."],
+      ans: 0,
+      hint: "Giải $y' = \\dfrac{x^2 - 2x}{(x-1)^2} = 0$, lập bảng biến thiên để phân biệt điểm cực đại và cực tiểu.",
+      sol: "$y' = \\dfrac{x^2-2x}{(x-1)^2} = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Qua $x = 0$, $y'$ đổi dấu từ $+$ sang $-$ nên $x = 0$ là điểm cực đại, $y(0) = -1$. Điểm cực đại của đồ thị là $(0;-1)$."
+    },
+    {
+      id: "p1_4", num: 4,
+      q: "Giá trị cực tiểu $y_{CT}$ của hàm số $y = x^3 - 3x + 1$ bằng:",
+      opts: ["$x_{CT} = 1$.", "$y_{CT} = 1$.", "$y_{CT} = -1$.", "$y_{CD} = 3$."],
+      ans: 2,
+      hint: "Giá trị cực tiểu là tung độ $y_{CT}$, không phải hoành độ $x_{CT}$.",
+      sol: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Qua $x = 1$, $y'$ đổi dấu từ $-$ sang $+$ nên $y_{CT} = y(1) = 1^3 - 3\\cdot 1 + 1 = -1$."
+    },
+    {
+      id: "p1_5", num: 5,
+      q: "Hình bên là đồ thị của hàm số nào?",
+      fig: FIG_Q5,
+      opts: [
+        "$y = \\dfrac{x^2+x}{x+1}$.",
+        "$y = \\dfrac{x^2+1}{x-1}$.",
+        "$y = \\dfrac{x^2}{x-1}$.",
+        "$y = \\dfrac{x^2-2x}{x-1}$."
+      ],
+      ans: 2,
+      hint: "Quan sát điểm đi qua $O(0;0)$, điểm cực tiểu $(2;4)$, tiệm cận đứng $x=1$ và tiệm cận xiên $y=x+1$.",
+      sol: "Đồ thị có tiệm cận đứng $x = 1$, tiệm cận xiên $y = x + 1$, đi qua gốc $O(0;0)$ và đạt cực tiểu tại $(2;4)$ — khớp chính xác với $y = \\dfrac{x^2}{x-1} = x + 1 + \\dfrac{1}{x-1}$ (<b>chọn C</b>).<br><span style='color:#92400e'><i>Lưu ý đối chiếu PDF gốc: Bảng đáp án PDF ghi D nhưng hình vẽ thực tế là đồ thị của C.</i></span>"
+    },
+    {
+      id: "p1_6", num: 6,
+      q: "Đường cong ở hình vẽ bên là đồ thị của hàm số nào dưới đây?",
+      fig: FIG_Q6,
+      opts: [
+        "$y = x^3 + 3x - 1$.",
+        "$y = x^3 - 3x^2 - 1$.",
+        "$y = x^3 - 3x - 1$.",
+        "$y = -x^3 + 3x - 1$."
+      ],
+      ans: 2,
+      hint: "Nhánh phải đi lên nên $a > 0$; hai điểm cực trị tại $x = -1$ và $x = 1$.",
+      sol: "Đồ thị hàm bậc ba có nhánh phải đi lên ($a > 0$), đạt cực đại tại $(-1;1)$ và cực tiểu tại $(1;-3)$. Hàm $y = x^3 - 3x - 1$ có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$, $y(-1)=1$, $y(1)=-3$."
+    },
+    {
+      id: "p1_7", num: 7,
+      q: "Dựa vào bảng biến thiên của hàm số $y = f(x)$, điểm cực tiểu của hàm số đã cho là:",
+      fig: svgBBT_Cubic(),
+      opts: ["$y = -2$.", "$x = -1$.", "$x = 1$.", "$y = 2$."],
+      ans: 2,
+      hint: "\"Điểm cực tiểu của hàm số\" là giá trị $x$ nơi $f'(x)$ đổi dấu từ $-$ sang $+$.",
+      sol: "Từ bảng biến thiên, $f'(x)$ đổi dấu từ âm sang dương khi qua $x = 1$. Vậy điểm cực tiểu của hàm số là $x = 1$."
+    },
+    {
+      id: "p1_8", num: 8,
+      q: "Tiệm cận xiên của đồ thị hàm số $y = \\dfrac{x^2+2x-1}{x+1}$ là đường thẳng có phương trình:",
+      opts: ["$y = x+1$.", "$y = x-1$.", "$y = 2x+1$.", "$y = x$."],
+      ans: 0,
+      hint: "Thực hiện phép chia đa thức tử cho mẫu.",
+      sol: "Ta có $y = \\dfrac{x^2+2x-1}{x+1} = x + 1 - \\dfrac{2}{x+1}$. Vì $\\lim\\limits_{x \\to \\pm\\infty} [y - (x+1)] = 0$ nên tiệm cận xiên là $y = x+1$."
+    },
+    {
+      id: "p1_9", num: 9,
+      q: "Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$ có bảng biến thiên như hình bên dưới. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+      fig: svgBBT_Cubic(),
+      opts: ["$(-\\infty;1)$.", "$(-1;1)$.", "$(1;+\\infty)$.", "$(-\\infty;-1)$."],
+      ans: 1,
+      hint: "Hàm số nghịch biến trên khoảng mà $f'(x) < 0$.",
+      sol: "Dựa vào bảng biến thiên, $f'(x) < 0$ với mọi $x \\in (-1;1)$, nên hàm số nghịch biến trên $(-1;1)$."
+    },
+    {
+      id: "p1_10", num: 10,
+      q: "Đồ thị ở hình bên là đồ thị của hàm số nào sau đây?",
+      fig: FIG_Q10,
+      opts: [
+        "$y = \\dfrac{2x-1}{x+1}$.",
+        "$y = \\dfrac{x-2}{x-1}$.",
+        "$y = \\dfrac{2x+1}{x-1}$.",
+        "$y = \\dfrac{x+2}{x-1}$."
+      ],
+      ans: 2,
+      hint: "Xác định TCĐ $x=1$, TCN $y=2$ và giao điểm với trục tung $(0;-1)$.",
+      sol: "Đồ thị có TCĐ $x = 1$, TCN $y = 2$, cắt $Oy$ tại $(0;-1)$ và cắt $Ox$ tại $(-\\tfrac{1}{2};0)$, phù hợp hoàn toàn với $y = \\dfrac{2x+1}{x-1}$."
+    },
+    {
+      id: "p1_11", num: 11,
+      q: "Giá trị nhỏ nhất của hàm số $y = x^3 - 3x + 2$ trên đoạn $[0;2]$ bằng:",
+      opts: ["$1$.", "$4$.", "$2$.", "$0$."],
+      ans: 3,
+      hint: "Tính giá trị tại hai đầu mút $x=0, x=2$ và nghiệm $y'=0$ thuộc $(0;2)$.",
+      sol: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = 1 \\in (0;2)$. Ta có $y(0)=2$, $y(1)=0$, $y(2)=4$. Vậy $\\min\\limits_{[0;2]} y = y(1) = 0$."
+    },
+    {
+      id: "p1_12", num: 12,
+      q: "Trong một thử nghiệm sinh học, người ta thả $n$ con cá trên một đơn vị diện tích mặt nước và thấy tổng khối lượng cá thu hoạch được sau một vụ là $S(n) = n(800 - 20n)$ (gam). Mật độ thả cá $n$ bằng bao nhiêu để tổng khối lượng cá thu hoạch đạt giá trị lớn nhất?",
+      opts: ["$n = 10$.", "$n = 30$.", "$n = 20$.", "$n = 40$."],
+      ans: 2,
+      hint: "Khai triển $S(n) = -20n^2 + 800n$, tìm đỉnh parabol bằng $S'(n) = 0$.",
+      sol: "$S(n) = -20n^2 + 800n$ với $0 < n < 40$. Ta có $S'(n) = -40n + 800 = 0 \\Leftrightarrow n = 20$. Vậy $S(n)$ lớn nhất khi $n = 20$."
+    }
+  ];
+
+  const P2 = [
+    {
+      id: "p2_1", num: 1,
+      q: "Cho hàm số $y = -x^3 + 3x^2 + 1$ có đồ thị $(C)$.",
+      items: [
+        { k: "a", t: "Đồ thị $(C)$ nhận điểm uốn $I(1;3)$ làm tâm đối xứng.", ans: true },
+        { k: "b", t: "Giá trị nhỏ nhất của hàm số trên đoạn $[-1;3]$ bằng $0$.", ans: false },
+        { k: "c", t: "Hàm số đã cho đồng biến trên khoảng $(0;2)$.", ans: true },
+        { k: "d", t: "Điểm cực đại của hàm số là $x = 2$ và giá trị cực đại tương ứng $y_{CD} = 5$.", ans: true }
+      ],
+      hint: "Tính $y' = -3x^2 + 6x$, $y'' = -6x + 6$, và tính $y$ tại $-1, 0, 2, 3$.",
+      sol: "a) <b>Đúng:</b> $y'' = -6x+6 = 0 \\Leftrightarrow x=1 \\Rightarrow y(1)=3$, tâm đối xứng $I(1;3)$.<br>b) <b>Sai:</b> $y(-1)=5, y(0)=1, y(2)=5, y(3)=1 \\Rightarrow \\min\\limits_{[-1;3]} y = 1 \\ne 0$.<br>c) <b>Đúng:</b> $y' = -3x^2+6x > 0$ trên $(0;2)$.<br>d) <b>Đúng:</b> Qua $x=2$, $y'$ đổi dấu $+$ sang $-$, $y(2)=5$."
+    },
+    {
+      id: "p2_2", num: 2,
+      q: "Tổng chi phí (triệu đồng) để sản xuất $x$ sản phẩm ($x > 0$) của một xưởng là $C(x) = x^2 + 16x + 100$.",
+      items: [
+        { k: "a", t: "Chi phí để sản xuất $10$ sản phẩm ban đầu là $360$ triệu đồng.", ans: true },
+        { k: "b", t: "Biểu thức hàm chi phí trung bình cho mỗi sản phẩm là $\\overline{C}(x) = x + 16 + \\dfrac{100}{x}$.", ans: true },
+        { k: "c", t: "Quy mô sản lượng $x$ để chi phí trung bình $\\overline{C}(x)$ đạt giá trị nhỏ nhất là $x = 10$ sản phẩm.", ans: true },
+        { k: "d", t: "Khi sản xuất $20$ sản phẩm, chi phí trung bình cho mỗi sản phẩm là $41$ triệu đồng.", ans: true }
+      ],
+      hint: "Chi phí trung bình $\\overline{C}(x) = \\dfrac{C(x)}{x}$.",
+      sol: "a) <b>Đúng:</b> $C(10) = 10^2 + 16\\cdot 10 + 100 = 360$.<br>b) <b>Đúng:</b> $\\overline{C}(x) = \\dfrac{x^2+16x+100}{x} = x + 16 + \\dfrac{100}{x}$.<br>c) <b>Đúng:</b> $\\overline{C}'(x) = 1 - \\dfrac{100}{x^2} = 0 \\Leftrightarrow x = 10$ (vì $x > 0$).<br>d) <b>Đúng:</b> $\\overline{C}(20) = 20 + 16 + \\dfrac{100}{20} = 41$ triệu đồng."
+    },
+    {
+      id: "p2_3", num: 3,
+      q: "Cho hàm số $y = \\dfrac{2x-1}{x+1}$ có đồ thị là $(C)$.",
+      items: [
+        { k: "a", t: "Đạo hàm $y' = \\dfrac{3}{(x+1)^2} > 0$ nên giá trị $y$ tăng từ $2$ đến $+\\infty$ trên $(-1;+\\infty)$.", ans: false },
+        { k: "b", t: "Hàm số nghịch biến trên từng khoảng xác định $(-\\infty;-1)$ và $(-1;+\\infty)$.", ans: false },
+        { k: "c", t: "Đường thẳng $y = 2$ là đường tiệm cận ngang của đồ thị $(C)$.", ans: true },
+        { k: "d", t: "Đường thẳng $x = -1$ là đường tiệm cận đứng của đồ thị $(C)$.", ans: true }
+      ],
+      hint: "Kiểm tra giới hạn khi $x \\to -1^+$ và $x \\to +\\infty$.",
+      sol: "a) <b>Sai:</b> Trên $(-1;+\\infty)$, $\\lim\\limits_{x \\to -1^+} y = -\\infty$ và $\\lim\\limits_{x \\to +\\infty} y = 2$ nên $y$ tăng từ $-\\infty$ đến $2$.<br>b) <b>Sai:</b> Vì $y' = \\dfrac{3}{(x+1)^2} > 0$ nên hàm số <i>đồng biến</i> trên từng khoảng xác định.<br>c) <b>Đúng:</b> $\\lim\\limits_{x \\to \\pm\\infty} y = 2$.<br>d) <b>Đúng:</b> $\\lim\\limits_{x \\to -1^-} y = +\\infty$ và $\\lim\\limits_{x \\to -1^+} y = -\\infty$."
+    },
+    {
+      id: "p2_4", num: 4,
+      q: "Cho hàm số $y = \\dfrac{x^2-2x+2}{x-1}$.",
+      items: [
+        { k: "a", t: "Đường tiệm cận xiên của đồ thị hàm số có phương trình $y = x - 1$.", ans: true },
+        { k: "b", t: "Giao điểm $I$ của tiệm cận đứng và tiệm cận xiên có tọa độ là $(1;1)$.", ans: false },
+        { k: "c", t: "Hàm số đạt cực trị tại hai điểm $x = 0$ và $x = 2$.", ans: true },
+        { k: "d", t: "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$.", ans: true }
+      ],
+      hint: "Tách $y = x - 1 + \\dfrac{1}{x-1}$.",
+      sol: "a) <b>Đúng:</b> $y = x - 1 + \\dfrac{1}{x-1} \\Rightarrow$ TCX $y = x - 1$.<br>b) <b>Sai:</b> Giao điểm của TCĐ $x = 1$ và TCX $y = x - 1$ là $I(1;0)$, không phải $(1;1)$.<br>c) <b>Đúng:</b> $y' = 1 - \\dfrac{1}{(x-1)^2} = \\dfrac{x^2-2x}{(x-1)^2} = 0 \\Leftrightarrow x = 0, x = 2$.<br>d) <b>Đúng:</b> Điều kiện $x - 1 \\ne 0 \\Leftrightarrow x \\ne 1$."
+    }
+  ];
+
+  const P3 = [
+    {
+      id: "p3_1", num: 1,
+      q: "Người ta thiết kế một chiếc hộp hình chữ nhật không nắp có đáy là hình vuông cạnh $x$ (cm) và chiều cao $h$ (cm) (như hình), thể tích $V = 108\\text{ cm}^3$. Tìm cạnh $x$ (cm) của đáy sao cho diện tích toàn bộ bề mặt chiếc hộp đạt giá trị nhỏ nhất.",
+      fig: svgOpenBox(),
+      ans: 6, unit: "cm",
+      hint: "Từ $x^2 h = 108 \\Rightarrow h = \\dfrac{108}{x^2}$. Diện tích 5 mặt $S(x) = x^2 + 4xh$.",
+      sol: "$S(x) = x^2 + 4x\\cdot\\dfrac{108}{x^2} = x^2 + \\dfrac{432}{x}$ ($x>0$). Ta có $S'(x) = 2x - \\dfrac{432}{x^2} = 0 \\Leftrightarrow x^3 = 216 \\Leftrightarrow x = 6$. Vậy đáp số là <b>6</b>."
+    },
+    {
+      id: "p3_2", num: 2,
+      q: "Một doanh nghiệp kinh doanh căn hộ nhận thấy nếu thuê $x$ căn hộ giá thuê mỗi căn là $P(x) = 14 - 0{,}5x$ (triệu đồng/tháng). Giá thuê mỗi căn hộ nên là bao nhiêu triệu đồng/tháng để tổng doanh thu hàng tháng từ việc cho thuê đạt giá trị lớn nhất?",
+      ans: 7, unit: "triệu đồng/tháng",
+      hint: "Tổng doanh thu $f(x) = x \\cdot P(x) = 14x - 0{,}5x^2$. Chú ý đề hỏi <b>giá thuê mỗi căn $P(x)$</b> chứ không phải số căn $x$!",
+      sol: "$f(x) = 14x - 0{,}5x^2 \\Rightarrow f'(x) = 14 - x = 0 \\Leftrightarrow x = 14$. Khi đó giá thuê mỗi căn là $P(14) = 14 - 0{,}5\\cdot 14 = 7$ triệu đồng/tháng. Vậy đáp số là <b>7</b>."
+    },
+    {
+      id: "p3_3", num: 3,
+      q: "Cho hàm số bậc ba $y = x^3 + ax^2 + bx + c$ có đồ thị đi qua ba điểm $A(0;1)$, $B(1;0)$ và $C(-1;4)$. Tính giá trị của biểu thức $T = 2a + 3b + c$.",
+      ans: -6, unit: "",
+      hint: "Thay tọa độ 3 điểm $A, B, C$ để lập hệ 3 phương trình tìm $a, b, c$.",
+      sol: "Ta có hệ: $c = 1$; $1 + a + b + c = 0$; $-1 + a - b + c = 4 \\Leftrightarrow a = 1, b = -3, c = 1$. Do đó $T = 2(1) + 3(-3) + 1 = -6$. Vậy đáp số là <b>−6</b>."
+    },
+    {
+      id: "p3_4", num: 4,
+      q: "Một vật chuyển động theo quy luật $s(t) = -t^3 + 6t^2 + 15t$ (với $t$ tính bằng giây, $s(t)$ tính bằng mét). Đồ thị vận tốc $v(t) = s'(t)$ thể hiện như hình. Vận tốc lớn nhất $v_{\\max}$ của vật trong khoảng thời gian $5$ giây đầu tiên ($0 \\le t \\le 5$) bằng bao nhiêu m/s?",
+      fig: FIG_P3C4,
+      ans: 27, unit: "m/s",
+      hint: "Tính $v(t) = s'(t) = -3t^2 + 12t + 15$ và tìm giá trị tại đỉnh parabol.",
+      sol: "$v(t) = s'(t) = -3t^2 + 12t + 15$, $t \\in [0;5]$. Đỉnh parabol tại $t = 2$, cho $v_{\\max} = v(2) = -12 + 24 + 15 = 27$ m/s. Vậy đáp số là <b>27</b>."
+    },
+    {
+      id: "p3_5", num: 5,
+      q: "Tìm giá trị cực tiểu $y_{CT}$ của hàm số $y = \\dfrac{x^2+3}{x+1}$.",
+      ans: 2, unit: "",
+      hint: "Giải $y' = \\dfrac{x^2+2x-3}{(x+1)^2} = 0$, kiểm tra dấu để chọn đúng điểm cực tiểu.",
+      sol: "$y' = \\dfrac{x^2+2x-3}{(x+1)^2} = 0 \\Leftrightarrow x = 1$ hoặc $x = -3$. Qua $x = 1$, $y'$ đổi dấu từ $-$ sang $+$ nên $y_{CT} = y(1) = \\dfrac{1+3}{1+1} = 2$. Vậy đáp số là <b>2</b>."
+    },
+    {
+      id: "p3_6", num: 6,
+      q: "Tìm giá trị lớn nhất của hàm số $y = \\dfrac{x+3}{x-1}$ trên đoạn $[2;4]$.",
+      ans: 5, unit: "",
+      hint: "Xét dấu $y' = \\dfrac{-4}{(x-1)^2} < 0$ trên $[2;4]$ nên hàm nghịch biến.",
+      sol: "Vì $y' = \\dfrac{-4}{(x-1)^2} < 0$ với mọi $x \\ne 1$, hàm nghịch biến trên $[2;4]$. Do đó $\\max\\limits_{[2;4]} y = y(2) = \\dfrac{2+3}{2-1} = 5$. Vậy đáp số là <b>5</b>."
+    }
+  ];
+
+  function parseVNNum(str) {
+    if (str === null || str === undefined) return NaN;
+    const cleaned = String(str).trim().replace(/\s+/g, "").replace(",", ".").replace("−", "-");
+    if (cleaned === "") return NaN;
+    return Number(cleaned);
+  }
+  function p2Score(c) {
+    if (c === 1) return 0.1;
+    if (c === 2) return 0.25;
+    if (c === 3) return 0.5;
+    if (c === 4) return 1.0;
+    return 0;
+  }
+  function gradeAnswers(ansObj) {
+    let s1 = 0, s2 = 0, s3 = 0;
+    const details = { p1: {}, p2: {}, p3: {} };
+    P1.forEach(q => {
+      const picked = ansObj.p1 && ansObj.p1[q.id] !== undefined ? ansObj.p1[q.id] : null;
+      const ok = picked === q.ans;
+      if (ok) s1 += 0.25;
+      details.p1[q.id] = { picked, ok };
+    });
+    P2.forEach(q => {
+      const userMap = (ansObj.p2 && ansObj.p2[q.id]) || {};
+      let c = 0;
+      const sub = {};
+      q.items.forEach(it => {
+        const picked = userMap[it.k] !== undefined ? userMap[it.k] : null;
+        const ok = picked === it.ans;
+        if (ok) c++;
+        sub[it.k] = { picked, ok };
+      });
+      const pts = p2Score(c);
+      s2 += pts;
+      details.p2[q.id] = { count: c, pts, sub };
+    });
+    P3.forEach(q => {
+      const raw = ansObj.p3 && ansObj.p3[q.id] !== undefined ? ansObj.p3[q.id] : "";
+      const val = parseVNNum(raw);
+      const ok = Number.isFinite(val) && Math.abs(val - q.ans) < 1e-6;
+      if (ok) s3 += 0.5;
+      details.p3[q.id] = { raw, ok };
+    });
+    const total = Math.round((s1 + s2 + s3) * 100) / 100;
+    return { s1: Math.round(s1 * 100) / 100, s2: Math.round(s2 * 100) / 100, s3: Math.round(s3 * 100) / 100, total, details };
+  }
+
+  function encodeSub(sub) {
+    const json = JSON.stringify({
+      v: 1, n: sub.name, c: sub.cls, i: sub.stId,
+      t: sub.timeSpentSec, ts: sub.submittedAt, a: sub.answers
+    });
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return "GK12:" + btoa(bin);
+  }
+  function decodeSub(code) {
+    const trimmed = String(code || "").trim();
+    if (!trimmed.startsWith("GK12:")) throw new Error("Mã không hợp lệ");
+    const bin = atob(trimmed.slice(5).trim());
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const d = JSON.parse(new TextDecoder().decode(bytes));
+    const graded = gradeAnswers(d.a || { p1: {}, p2: {}, p3: {} });
+    return {
+      id: "sub_" + Math.random().toString(36).slice(2, 9),
+      name: String(d.n || "Không tên"),
+      cls: String(d.c || "–"),
+      stId: String(d.i || "–"),
+      timeSpentSec: Number(d.t) || 0,
+      submittedAt: d.ts || new Date().toISOString(),
+      answers: d.a || { p1: {}, p2: {}, p3: {} },
+      score: graded,
+      code: trimmed
+    };
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      $("view-" + tab).classList.add("active");
+      if (tab === "sim") resizeSim();
+      if (tab === "teacher" && teacherUnlocked) renderTeacherTable();
+    });
+  });
+
+  let examState = lsGet(STORAGE_KEY_DRAFT, {
+    answers: { p1: {}, p2: {}, p3: {} },
+    submitted: false, started: false,
+    remainingSec: EXAM_DURATION_SEC,
+    name: "", cls: "", stId: "", lastCode: ""
+  });
+  let timerHandle = null;
+  function saveDraft() { lsSet(STORAGE_KEY_DRAFT, examState); }
+
+  function formatClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+  function updateTimerUI() {
+    const el = $("timerVal");
+    el.textContent = formatClock(examState.remainingSec);
+    el.classList.toggle("urgent", examState.remainingSec <= 300 && !examState.submitted);
+    $("timerLabel").textContent = examState.submitted ? "ĐÃ NỘP BÀI" : (examState.started ? "THỜI GIAN CÒN LẠI" : "THỜI GIAN LÀM BÀI");
+    $("btnStartExam").textContent = examState.submitted ? "✓ Đã nộp" : (examState.started ? "⏱ Đang tính giờ" : "▶ Bắt đầu tính giờ");
+    $("btnStartExam").disabled = examState.started || examState.submitted;
+  }
+  function startTimer() {
+    if (examState.submitted || timerHandle) return;
+    examState.started = true;
+    saveDraft(); updateTimerUI();
+    timerHandle = setInterval(() => {
+      if (examState.submitted) { clearInterval(timerHandle); timerHandle = null; return; }
+      examState.remainingSec--;
+      if (examState.remainingSec <= 0) {
+        examState.remainingSec = 0; updateTimerUI();
+        clearInterval(timerHandle); timerHandle = null;
+        doSubmitExam(true);
+      } else {
+        updateTimerUI();
+        if (examState.remainingSec % 10 === 0) saveDraft();
+      }
+    }, 1000);
+  }
+
+  function countAnswered(ans) {
+    let c = 0;
+    P1.forEach(q => { if (ans.p1[q.id] !== undefined) c++; });
+    P2.forEach(q => { if (ans.p2[q.id] && Object.keys(ans.p2[q.id]).length > 0) c++; });
+    P3.forEach(q => { if (ans.p3[q.id] !== undefined && String(ans.p3[q.id]).trim() !== "") c++; });
+    return c;
+  }
+  function updateNav() {
+    const ans = examState.answers;
+    $("answeredCount").textContent = `${countAnswered(ans)}/22`;
+    $("examStatusTxt").textContent = examState.submitted ? "Đã chấm điểm" : "Đang làm bài";
+    const graded = examState.submitted ? gradeAnswers(ans) : null;
+    const buildNav = (list, elId, type) => {
+      const box = $(elId); box.innerHTML = "";
+      list.forEach(q => {
+        const b = document.createElement("button");
+        b.className = "nav-item"; b.textContent = q.num;
+        if (graded) {
+          if (type === "p1") b.classList.add(graded.details.p1[q.id].ok ? "ok" : "bad");
+          else if (type === "p2") {
+            const cnt = graded.details.p2[q.id].count;
+            b.classList.add(cnt === 4 ? "ok" : (cnt === 0 ? "bad" : "mid"));
+          } else b.classList.add(graded.details.p3[q.id].ok ? "ok" : "bad");
+        } else {
+          const isDone = (type === "p1" && ans.p1[q.id] !== undefined)
+            || (type === "p2" && ans.p2[q.id] && Object.keys(ans.p2[q.id]).length === 4)
+            || (type === "p3" && ans.p3[q.id] !== undefined && String(ans.p3[q.id]).trim() !== "");
+          if (isDone) b.classList.add("done");
+        }
+        b.addEventListener("click", () => {
+          const target = $("exam_" + q.id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        box.appendChild(b);
+      });
+    };
+    buildNav(P1, "navP1", "p1");
+    buildNav(P2, "navP2", "p2");
+    buildNav(P3, "navP3", "p3");
+  }
+
+  function renderExam() {
+    $("stName").value = examState.name || "";
+    $("stClass").value = examState.cls || "";
+    $("stId").value = examState.stId || "";
+    const box = $("examQuestions");
+    const ans = examState.answers;
+    const sub = examState.submitted;
+    const graded = sub ? gradeAnswers(ans) : null;
+    const letters = ["A", "B", "C", "D"];
+
+    let html = `<div class="section-title"><span>PHẦN I. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</span><small>12 câu · 0,25 đ/câu = 3,0 điểm</small></div>`;
+    P1.forEach(q => {
+      const picked = ans.p1[q.id];
+      const info = graded ? graded.details.p1[q.id] : null;
+      const cls = info ? (info.ok ? "correct-card" : "wrong-card") : "";
+      html += `<article class="q-card ${cls}" id="exam_${q.id}">
+        <div class="q-head">
+          <span class="q-num">Câu ${q.num}.</span>
+          ${info ? `<span class="q-badge ${info.ok ? "ok" : "bad"}">${info.ok ? "✓ Đúng (+0,25đ)" : "✗ Sai (Đáp án " + letters[q.ans] + ")"}</span>` : ""}
+        </div>
+        <div class="q-text">${q.q}</div>
+        ${q.fig || ""}
+        <div class="opts">
+          ${q.opts.map((opt, idx) => {
+            let ocls = "";
+            if (sub) {
+              if (idx === q.ans) ocls = "opt-correct";
+              else if (idx === picked && picked !== q.ans) ocls = "opt-wrong";
+            } else if (idx === picked) ocls = "selected";
+            return `<label class="opt ${ocls}">
+              <input type="radio" name="exam_${q.id}" value="${idx}" ${idx === picked ? "checked" : ""} ${sub ? "disabled" : ""} style="display:none">
+              <span class="opt-key">${letters[idx]}</span>
+              <span>${opt}</span>
+            </label>`;
+          }).join("")}
+        </div>
+        ${sub ? `<div class="sol-box"><b class="lbl">Lời giải:</b> ${q.sol}</div>` : ""}
+      </article>`;
+    });
+
+    html += `<div class="section-title"><span>PHẦN II. CÂU TRẮC NGHIỆM ĐÚNG SAI</span><small>4 câu · Đúng 1/2/3/4 ý: 0,1 / 0,25 / 0,5 / 1,0 đ</small></div>`;
+    P2.forEach(q => {
+      const userMap = ans.p2[q.id] || {};
+      const info = graded ? graded.details.p2[q.id] : null;
+      const cls = info ? (info.count === 4 ? "correct-card" : (info.count === 0 ? "wrong-card" : "")) : "";
+      html += `<article class="q-card ${cls}" id="exam_${q.id}">
+        <div class="q-head">
+          <span class="q-num">Câu ${q.num}.</span>
+          ${info ? `<span class="q-badge ${info.count === 4 ? "ok" : (info.count === 0 ? "bad" : "mid")}">Đúng ${info.count}/4 ý (+${fmt(info.pts)}đ)</span>` : ""}
+        </div>
+        <div class="q-text">${q.q}</div>
+        <table class="tf-table">
+          <thead><tr><th>Mệnh đề</th><th class="tf-choice">Đúng</th><th class="tf-choice">Sai</th></tr></thead>
+          <tbody>
+            ${q.items.map(it => {
+              const p = userMap[it.k];
+              const subInfo = info ? info.sub[it.k] : null;
+              const rcls = subInfo ? (subInfo.ok ? "tf-row-ok" : "tf-row-bad") : "";
+              return `<tr class="${rcls}">
+                <td><b>${it.k})</b> ${it.t} ${subInfo ? `<span style="font-size:0.78rem;color:${subInfo.ok ? 'var(--ok)' : 'var(--danger)'};font-weight:700">[ĐA: ${it.ans ? 'Đ' : 'S'}]</span>` : ""}</td>
+                <td class="tf-choice"><button type="button" class="tf-pill ${p === true ? 'sel-d' : ''}" data-p2="${q.id}" data-k="${it.k}" data-v="true" ${sub ? "disabled" : ""}>Đ</button></td>
+                <td class="tf-choice"><button type="button" class="tf-pill ${p === false ? 'sel-s' : ''}" data-p2="${q.id}" data-k="${it.k}" data-v="false" ${sub ? "disabled" : ""}>S</button></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+        ${sub ? `<div class="sol-box"><b class="lbl">Lời giải:</b><br>${q.sol}</div>` : ""}
+      </article>`;
+    });
+
+    html += `<div class="section-title"><span>PHẦN III. CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN</span><small>6 câu · 0,5 đ/câu = 3,0 điểm</small></div>`;
+    P3.forEach(q => {
+      const raw = ans.p3[q.id] || "";
+      const info = graded ? graded.details.p3[q.id] : null;
+      const cls = info ? (info.ok ? "correct-card" : "wrong-card") : "";
+      html += `<article class="q-card ${cls}" id="exam_${q.id}">
+        <div class="q-head">
+          <span class="q-num">Câu ${q.num}.</span>
+          ${info ? `<span class="q-badge ${info.ok ? "ok" : "bad"}">${info.ok ? "✓ Đúng (+0,5đ)" : "✗ Sai (Đáp số: " + String(q.ans).replace("-", "−") + ")"}</span>` : ""}
+        </div>
+        <div class="q-text">${q.q}</div>
+        ${q.fig || ""}
+        <div class="short-row">
+          <label for="short_${q.id}" style="font-size:0.88rem;font-weight:600;color:var(--muted)">Đáp số:</label>
+          <input type="text" class="short-input" id="short_${q.id}" data-p3="${q.id}" value="${raw.replace(/"/g, "&quot;")}" placeholder="Nhập số..." ${sub ? "disabled" : ""}>
+          ${q.unit ? `<span class="note">${q.unit}</span>` : ""}
+        </div>
+        ${sub ? `<div class="sol-box"><b class="lbl">Lời giải:</b> ${q.sol}</div>` : ""}
+      </article>`;
+    });
+
+    box.innerHTML = html;
+    renderResultBanner(graded);
+    updateNav();
+    updateTimerUI();
+    typeset(box);
+  }
+
+  function renderResultBanner(graded) {
+    const b = $("examResultBanner");
+    if (!graded || !examState.submitted) { b.style.display = "none"; return; }
+    b.style.display = "block";
+    b.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <h2 style="font-size:1.15rem;color:var(--ok)">✓ Đã nộp bài thành công — ${examState.name || "Học sinh"} (${examState.cls || "–"})</h2>
+          <p class="note">Bài đã được lưu vào mục <b>Giáo viên</b> trên máy này. Hãy sao chép <b>Mã bài nộp</b> bên dưới gửi giáo viên nếu bạn làm bài từ xa.</p>
+        </div>
+        <button id="btnCopyCode" class="outline">📋 Sao chép mã bài nộp</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi ok"><small>TỔNG ĐIỂM</small><b>${fmt(graded.total)} / 10</b></div>
+        <div class="kpi"><small>Phần I (3,0đ)</small><b>${fmt(graded.s1)}</b></div>
+        <div class="kpi"><small>Phần II (4,0đ)</small><b>${fmt(graded.s2)}</b></div>
+        <div class="kpi"><small>Phần III (3,0đ)</small><b>${fmt(graded.s3)}</b></div>
+      </div>
+      <div class="code-box" id="subCodeOut">${examState.lastCode}</div>
+    `;
+    $("btnCopyCode").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(examState.lastCode).then(() => showToast("Đã sao chép mã bài nộp!")).catch(() => showToast("Hãy chọn và copy mã trong khung đen."));
+      else showToast("Hãy chọn và copy mã trong khung đen.");
+    });
+  }
+
+  $("examQuestions").addEventListener("change", e => {
+    if (examState.submitted) return;
+    if (e.target.type === "radio" && e.target.name.startsWith("exam_p1_")) {
+      const qid = e.target.name.replace("exam_", "");
+      examState.answers.p1[qid] = Number(e.target.value);
+      const card = $("exam_" + qid);
+      card.querySelectorAll(".opt").forEach((lb, i) => lb.classList.toggle("selected", i === Number(e.target.value)));
+      saveDraft(); updateNav();
+    }
+  });
+  $("examQuestions").addEventListener("click", e => {
+    if (examState.submitted) return;
+    const pill = e.target.closest("button[data-p2]");
+    if (!pill) return;
+    const qid = pill.dataset.p2, k = pill.dataset.k, v = pill.dataset.v === "true";
+    if (!examState.answers.p2[qid]) examState.answers.p2[qid] = {};
+    examState.answers.p2[qid][k] = v;
+    const tr = pill.closest("tr");
+    tr.querySelectorAll(".tf-pill").forEach(b => {
+      b.classList.remove("sel-d", "sel-s");
+      if (b.dataset.v === "true" && v === true) b.classList.add("sel-d");
+      if (b.dataset.v === "false" && v === false) b.classList.add("sel-s");
+    });
+    saveDraft(); updateNav();
+  });
+  $("examQuestions").addEventListener("input", e => {
+    if (examState.submitted) return;
+    if (e.target.dataset.p3) {
+      examState.answers.p3[e.target.dataset.p3] = e.target.value;
+      saveDraft(); updateNav();
+    }
+  });
+  ["stName", "stClass", "stId"].forEach(id => {
+    $(id).addEventListener("input", () => {
+      examState.name = $("stName").value;
+      examState.cls = $("stClass").value;
+      examState.stId = $("stId").value;
+      saveDraft();
+    });
+  });
+
+  $("btnStartExam").addEventListener("click", startTimer);
+
+  function doSubmitExam(auto = false) {
+    if (examState.submitted) return;
+    examState.name = $("stName").value.trim() || "Học sinh chưa ghi tên";
+    examState.cls = $("stClass").value.trim() || "–";
+    examState.stId = $("stId").value.trim() || "–";
+    examState.submitted = true;
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    const timeSpent = EXAM_DURATION_SEC - examState.remainingSec;
+    const graded = gradeAnswers(examState.answers);
+    const subRecord = {
+      id: "sub_" + Date.now(),
+      name: examState.name, cls: examState.cls, stId: examState.stId,
+      timeSpentSec: timeSpent, submittedAt: new Date().toISOString(),
+      answers: JSON.parse(JSON.stringify(examState.answers)), score: graded
+    };
+    subRecord.code = encodeSub(subRecord);
+    examState.lastCode = subRecord.code;
+
+    const subs = lsGet(STORAGE_KEY_SUBS, []);
+    subs.unshift(subRecord);
+    lsSet(STORAGE_KEY_SUBS, subs);
+    saveDraft(); renderExam();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast(auto ? "Hết giờ! Hệ thống đã tự động nộp bài." : `Đã nộp bài! Điểm của bạn: ${fmt(graded.total)} / 10`);
+  }
+
+  $("btnSubmitExam").addEventListener("click", () => {
+    if (examState.submitted) { showToast("Bài này đã nộp rồi."); return; }
+    const done = countAnswered(examState.answers);
+    const msg = done < 22
+      ? `Bạn đã trả lời <b>${done}/22</b> câu. Còn <b>${22 - done}</b> câu chưa làm. Bạn vẫn muốn nộp bài ngay?`
+      : `Bạn đã trả lời đủ <b>22/22</b> câu. Xác nhận nộp bài và xem điểm ngay?`;
+    openModal("Xác nhận nộp bài", msg, [
+      { label: "Làm tiếp", cls: "secondary" },
+      { label: "Nộp bài ngay", cls: "success", onClick: () => doSubmitExam(false) }
+    ]);
+  });
+
+  $("btnResetExam").addEventListener("click", () => {
+    openModal("Làm lại đề mới", "Xoá các lựa chọn hiện tại trên trang làm bài để bắt đầu lại từ đầu? (Các bài đã nộp trong mục Giáo viên vẫn được giữ nguyên.)", [
+      { label: "Huỷ", cls: "secondary" },
+      { label: "Làm lại", cls: "danger", onClick: () => {
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+        examState = {
+          answers: { p1: {}, p2: {}, p3: {} },
+          submitted: false, started: false, remainingSec: EXAM_DURATION_SEC,
+          name: $("stName").value.trim(), cls: $("stClass").value.trim(),
+          stId: $("stId").value.trim(), lastCode: ""
+        };
+        saveDraft(); renderExam(); showToast("Đã làm mới bài kiểm tra!");
+      }}
+    ]);
+  });
+
+  let pFilter = "all";
+  let pAnswers = { p1: {}, p2: {}, p3: {} };
+  let pChecked = { p1: {}, p2: {}, p3: {} };
+
+  function renderPractice() {
+    const box = $("practiceQuestions");
+    const letters = ["A", "B", "C", "D"];
+    let html = "";
+    if (pFilter === "all" || pFilter === "p1") {
+      html += `<div class="section-title"><span>PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN</span><small>12 câu</small></div>`;
+      P1.forEach(q => {
+        const picked = pAnswers.p1[q.id];
+        const ok = picked === q.ans;
+        const done = picked !== undefined;
+        html += `<article class="q-card ${done ? (ok ? "correct-card" : "wrong-card") : ""}">
+          <div class="q-head">
+            <span class="q-num">Câu ${q.num}.</span>
+            ${done ? `<span class="q-badge ${ok ? "ok" : "bad"}">${ok ? "✓ Chính xác!" : "✗ Chưa đúng (ĐA: " + letters[q.ans] + ")"}</span>` : ""}
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${q.fig || ""}
+          <div class="opts">
+            ${q.opts.map((opt, idx) => {
+              let ocls = "";
+              if (done) {
+                if (idx === q.ans) ocls = "opt-correct";
+                else if (idx === picked) ocls = "opt-wrong";
+              }
+              return `<label class="opt ${ocls}">
+                <input type="radio" name="pr_${q.id}" value="${idx}" ${idx === picked ? "checked" : ""} style="display:none">
+                <span class="opt-key">${letters[idx]}</span>
+                <span>${opt}</span>
+              </label>`;
+            }).join("")}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="secondary" data-toggle="ph_${q.id}">💡 Gợi ý</button>
+            <button type="button" class="outline" data-toggle="ps_${q.id}">📖 Lời giải chi tiết</button>
+          </div>
+          <div class="sol-box hint-box" id="ph_${q.id}" hidden><b class="lbl">Gợi ý:</b> ${q.hint}</div>
+          <div class="sol-box" id="ps_${q.id}" ${done ? "" : "hidden"}><b class="lbl">Lời giải:</b> ${q.sol}</div>
+        </article>`;
+      });
+    }
+    if (pFilter === "all" || pFilter === "p2") {
+      html += `<div class="section-title"><span>PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</span><small>4 câu</small></div>`;
+      P2.forEach(q => {
+        const userMap = pAnswers.p2[q.id] || {};
+        html += `<article class="q-card">
+          <div class="q-head"><span class="q-num">Câu ${q.num}.</span></div>
+          <div class="q-text">${q.q}</div>
+          <table class="tf-table">
+            <thead><tr><th>Mệnh đề</th><th class="tf-choice">Đúng</th><th class="tf-choice">Sai</th></tr></thead>
+            <tbody>
+              ${q.items.map(it => {
+                const p = userMap[it.k];
+                const has = p !== undefined;
+                const ok = p === it.ans;
+                return `<tr class="${has ? (ok ? "tf-row-ok" : "tf-row-bad") : ""}">
+                  <td><b>${it.k})</b> ${it.t} ${has ? `<b style="font-size:0.78rem;color:${ok ? 'var(--ok)' : 'var(--danger)'}">[${ok ? "Đúng!" : "Sai, ĐA: " + (it.ans ? "Đ" : "S")}]</b>` : ""}</td>
+                  <td class="tf-choice"><button type="button" class="tf-pill ${p === true ? 'sel-d' : ''}" data-pp2="${q.id}" data-k="${it.k}" data-v="true">Đ</button></td>
+                  <td class="tf-choice"><button type="button" class="tf-pill ${p === false ? 'sel-s' : ''}" data-pp2="${q.id}" data-k="${it.k}" data-v="false">S</button></td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="secondary" data-toggle="ph_${q.id}">💡 Gợi ý</button>
+            <button type="button" class="outline" data-toggle="ps_${q.id}">📖 Lời giải chi tiết</button>
+          </div>
+          <div class="sol-box hint-box" id="ph_${q.id}" hidden><b class="lbl">Gợi ý:</b> ${q.hint}</div>
+          <div class="sol-box" id="ps_${q.id}" hidden><b class="lbl">Lời giải:</b><br>${q.sol}</div>
+        </article>`;
+      });
+    }
+    if (pFilter === "all" || pFilter === "p3") {
+      html += `<div class="section-title"><span>PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN</span><small>6 câu</small></div>`;
+      P3.forEach(q => {
+        const raw = pAnswers.p3[q.id] || "";
+        const chk = pChecked.p3[q.id];
+        html += `<article class="q-card ${chk !== undefined ? (chk ? "correct-card" : "wrong-card") : ""}">
+          <div class="q-head">
+            <span class="q-num">Câu ${q.num}.</span>
+            ${chk !== undefined ? `<span class="q-badge ${chk ? "ok" : "bad"}">${chk ? "✓ Chính xác!" : "✗ Sai (Đáp số: " + String(q.ans).replace("-", "−") + ")"}</span>` : ""}
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${q.fig || ""}
+          <div class="short-row">
+            <input type="text" class="short-input" data-pp3-in="${q.id}" value="${raw.replace(/"/g, "&quot;")}" placeholder="Nhập đáp số...">
+            <button type="button" data-pp3-check="${q.id}">Kiểm tra</button>
+            ${q.unit ? `<span class="note">${q.unit}</span>` : ""}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="secondary" data-toggle="ph_${q.id}">💡 Gợi ý</button>
+            <button type="button" class="outline" data-toggle="ps_${q.id}">📖 Lời giải chi tiết</button>
+          </div>
+          <div class="sol-box hint-box" id="ph_${q.id}" hidden><b class="lbl">Gợi ý:</b> ${q.hint}</div>
+          <div class="sol-box" id="ps_${q.id}" ${chk !== undefined ? "" : "hidden"}><b class="lbl">Lời giải:</b> ${q.sol}</div>
+        </article>`;
+      });
+    }
+    box.innerHTML = html;
+    typeset(box);
+  }
+
+  document.querySelectorAll(".pill-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pill-filter").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      pFilter = btn.dataset.pfilter;
+      renderPractice();
+    });
+  });
+  $("btnResetPractice").addEventListener("click", () => {
+    pAnswers = { p1: {}, p2: {}, p3: {} };
+    pChecked = { p1: {}, p2: {}, p3: {} };
+    renderPractice(); showToast("Đã xoá lựa chọn ôn tập!");
+  });
+  $("practiceQuestions").addEventListener("change", e => {
+    if (e.target.type === "radio" && e.target.name.startsWith("pr_")) {
+      const qid = e.target.name.replace("pr_", "");
+      pAnswers.p1[qid] = Number(e.target.value);
+      renderPractice();
+    }
+  });
+  $("practiceQuestions").addEventListener("click", e => {
+    const tBtn = e.target.closest("button[data-toggle]");
+    if (tBtn) { const el = $(tBtn.dataset.toggle); if (el) el.hidden = !el.hidden; return; }
+    const p2Btn = e.target.closest("button[data-pp2]");
+    if (p2Btn) {
+      const qid = p2Btn.dataset.pp2, k = p2Btn.dataset.k, v = p2Btn.dataset.v === "true";
+      if (!pAnswers.p2[qid]) pAnswers.p2[qid] = {};
+      pAnswers.p2[qid][k] = v;
+      renderPractice(); return;
+    }
+    const cBtn = e.target.closest("button[data-pp3-check]");
+    if (cBtn) {
+      const qid = cBtn.dataset.pp3Check;
+      const q = P3.find(x => x.id === qid);
+      const val = parseVNNum(pAnswers.p3[qid]);
+      pChecked.p3[qid] = Number.isFinite(val) && Math.abs(val - q.ans) < 1e-6;
+      renderPractice();
+    }
+  });
+  $("practiceQuestions").addEventListener("input", e => {
+    if (e.target.dataset.pp3In) pAnswers.p3[e.target.dataset.pp3In] = e.target.value;
+  });
+
+  const SIM_FUNCS = {
+    p1c1: {
+      title: "$y = x^3 - 3x^2 + 2$",
+      f: x => x ** 3 - 3 * x ** 2 + 2,
+      df: x => 3 * x ** 2 - 6 * x,
+      xMin: -1.8, xMax: 3.6, yMin: -3.2, yMax: 4.0,
+      sMin: -1.5, sMax: 3.2, sVal: 1.0,
+      asymV: [], asymH: [], asymO: [],
+      extrema: [{ x: 0, y: 2, lbl: "CĐ (0;2)" }, { x: 2, y: -2, lbl: "CT (2;−2)" }],
+      extraLbl: "Cực trị", extra: "CĐ (0;2), CT (2;−2)",
+      info: "Tập xác định $\\mathbb{R}$. Hàm đồng biến trên $(-\\infty;0)$ và $(2;+\\infty)$; nghịch biến trên $(0;2)$."
+    },
+    p1c5: {
+      title: "$y = \\dfrac{x^2}{x-1}$",
+      f: x => (x ** 2) / (x - 1),
+      df: x => (x ** 2 - 2 * x) / ((x - 1) ** 2),
+      xMin: -3.5, xMax: 5.0, yMin: -3.0, yMax: 7.5,
+      sMin: -2.8, sMax: 4.5, sVal: 2.0,
+      asymV: [1], asymH: [], asymO: [{ m: 1, b: 1 }],
+      extrema: [{ x: 0, y: 0, lbl: "CĐ (0;0)" }, { x: 2, y: 4, lbl: "CT (2;4)" }],
+      extraLbl: "Tiệm cận", extra: "TCĐ x=1 · TCX y=x+1",
+      info: "Đây chính là <b>đồ thị in trong PDF câu 5</b>: $y = \\dfrac{x^2}{x-1} = x + 1 + \\dfrac{1}{x-1}$, đi qua $O(0;0)$ và đạt cực tiểu tại $(2;4)$."
+    },
+    p1c6: {
+      title: "$y = x^3 - 3x - 1$",
+      f: x => x ** 3 - 3 * x - 1,
+      df: x => 3 * x ** 2 - 3,
+      xMin: -2.6, xMax: 2.8, yMin: -4.2, yMax: 2.8,
+      sMin: -2.2, sMax: 2.2, sVal: 0.2,
+      asymV: [], asymH: [], asymO: [],
+      extrema: [{ x: -1, y: 1, lbl: "CĐ (−1;1)" }, { x: 1, y: -3, lbl: "CT (1;−3)" }],
+      extraLbl: "Cực trị", extra: "CĐ (−1;1), CT (1;−3)",
+      info: "Đồ thị nhận $I(0;-1)$ làm tâm đối xứng. Kéo $x$ qua $-1$ và $1$ để thấy hệ số góc tiếp tuyến $f'(x)$ đổi dấu."
+    },
+    p1c10: {
+      title: "$y = \\dfrac{2x+1}{x-1}$",
+      f: x => (2 * x + 1) / (x - 1),
+      df: x => -3 / ((x - 1) ** 2),
+      xMin: -4.0, xMax: 5.5, yMin: -3.5, yMax: 6.5,
+      sMin: -3.5, sMax: 5.0, sVal: 2.5,
+      asymV: [1], asymH: [2], asymO: [],
+      extrema: [],
+      extraLbl: "Tiệm cận", extra: "TCĐ x=1 · TCN y=2",
+      info: "Đạo hàm $y' = \\dfrac{-3}{(x-1)^2} < 0$ với mọi $x \\ne 1$, nên hàm số luôn nghịch biến trên từng khoảng xác định."
+    },
+    p2c1: {
+      title: "$y = -x^3 + 3x^2 + 1$",
+      f: x => -(x ** 3) + 3 * x ** 2 + 1,
+      df: x => -3 * x ** 2 + 6 * x,
+      xMin: -1.6, xMax: 3.6, yMin: -1.5, yMax: 6.8,
+      sMin: -1.0, sMax: 3.0, sVal: 1.0,
+      asymV: [], asymH: [], asymO: [],
+      extrema: [{ x: 0, y: 1, lbl: "CT (0;1)" }, { x: 2, y: 5, lbl: "CĐ (2;5)" }],
+      extraLbl: "Tâm đối xứng", extra: "I(1; 3)",
+      info: "Trên đoạn $[-1;3]$, $y(-1)=5, y(0)=1, y(2)=5, y(3)=1 \\Rightarrow \\min y = 1$, $\\max y = 5$."
+    },
+    p2c4: {
+      title: "$y = \\dfrac{x^2-2x+2}{x-1}$",
+      f: x => (x ** 2 - 2 * x + 2) / (x - 1),
+      df: x => (x ** 2 - 2 * x) / ((x - 1) ** 2),
+      xMin: -3.5, xMax: 5.0, yMin: -4.5, yMax: 5.5,
+      sMin: -3.0, sMax: 4.5, sVal: 2.0,
+      asymV: [1], asymH: [], asymO: [{ m: 1, b: -1 }],
+      extrema: [{ x: 0, y: -2, lbl: "CĐ (0;−2)" }, { x: 2, y: 2, lbl: "CT (2;2)" }],
+      extraLbl: "Giao 2 TC", extra: "I(1; 0)",
+      info: "Tiệm cận đứng $x = 1$, tiệm cận xiên $y = x - 1$, giao điểm $I(1;0)$."
+    },
+    p3c1: {
+      title: "$S(x) = x^2 + \\dfrac{432}{x}$ ($x > 0$)",
+      f: x => x > 0.2 ? x * x + 432 / x : NaN,
+      df: x => x > 0.2 ? 2 * x - 432 / (x * x) : NaN,
+      xMin: 0, xMax: 14, yMin: 0, yMax: 260,
+      sMin: 2.2, sMax: 13.0, sVal: 6.0,
+      asymV: [0], asymH: [], asymO: [],
+      extrema: [{ x: 6, y: 108, lbl: "Min S=108 tại x=6" }],
+      extraLbl: "Tối ưu", extra: "x = 6 cm, h = 3 cm",
+      info: "Diện tích toàn phần 5 mặt của hộp không nắp có thể tích $V = 108\\text{ cm}^3$. Nhỏ nhất khi $x = 6\\text{ cm}$ ($S_{\\min} = 108\\text{ cm}^2$)."
+    },
+    p3c4: {
+      title: "$v(t) = -3t^2 + 12t + 15$",
+      f: t => -3 * t * t + 12 * t + 15,
+      df: t => -6 * t + 12,
+      xMin: -0.5, xMax: 5.5, yMin: -2, yMax: 32,
+      sMin: 0, sMax: 5, sVal: 2.0,
+      asymV: [], asymH: [], asymO: [],
+      extrema: [{ x: 2, y: 27, lbl: "v_max = 27 tại t=2" }],
+      extraLbl: "Vận tốc max", extra: "27 m/s (t = 2 s)",
+      info: "Vật chuyển động theo $s(t) = -t^3 + 6t^2 + 15t$. Đạo hàm của vận tốc là gia tốc $a(t) = -6t + 12$, bằng $0$ tại $t = 2$ s."
+    }
+  };
+
+  const simCv = $("simCanvas"), simCtx = simCv.getContext("2d");
+  let sW = 0, sH = 0, curKey = "p1c1", simXVal = 1.0, dragging = false;
+
+  function simMap() {
+    const cfg = SIM_FUNCS[curKey];
+    const pad = 42;
+    return {
+      sx: x => pad + (x - cfg.xMin) / (cfg.xMax - cfg.xMin) * (sW - 2 * pad),
+      sy: y => sH - pad - (y - cfg.yMin) / (cfg.yMax - cfg.yMin) * (sH - 2 * pad),
+      ix: px => cfg.xMin + (px - pad) / (sW - 2 * pad) * (cfg.xMax - cfg.xMin),
+      pad
+    };
+  }
+  function resizeSim() {
+    const dpr = window.devicePixelRatio || 1;
+    sW = simCv.clientWidth; sH = simCv.clientHeight;
+    simCv.width = Math.round(sW * dpr);
+    simCv.height = Math.round(sH * dpr);
+    simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderSim();
+  }
+  function updateSimText() {
+    const cfg = SIM_FUNCS[curKey];
+    const y = cfg.f(simXVal), dy = cfg.df(simXVal);
+    $("simXv").textContent = fmt(simXVal, 2);
+    $("simY").textContent = fmt(y, 2);
+    $("simDY").textContent = fmt(dy, 2);
+    let mono = "–";
+    if (Number.isFinite(dy)) {
+      if (Math.abs(dy) < 0.08) mono = "Dừng (≈0)";
+      else mono = dy > 0 ? "↗ Đồng biến" : "↘ Nghịch biến";
+    }
+    $("simMono").textContent = mono;
+    $("simExtraLbl").textContent = cfg.extraLbl;
+    $("simExtra").textContent = cfg.extra;
+  }
+  function renderSim() {
+    updateSimText();
+    if (!sW || !sH) return;
+    const cfg = SIM_FUNCS[curKey];
+    const { sx, sy, pad } = simMap();
+    simCtx.clearRect(0, 0, sW, sH);
+
+    simCtx.strokeStyle = "#eef2f7"; simCtx.lineWidth = 1;
+    const xStep = (cfg.xMax - cfg.xMin) > 9 ? 2 : 1;
+    const yStep = (cfg.yMax - cfg.yMin) > 100 ? 50 : ((cfg.yMax - cfg.yMin) > 20 ? 5 : 1);
+    for (let x = Math.ceil(cfg.xMin / xStep) * xStep; x <= cfg.xMax; x += xStep) {
+      const px = sx(x);
+      simCtx.beginPath(); simCtx.moveTo(px, pad); simCtx.lineTo(px, sH - pad); simCtx.stroke();
+      if (Math.abs(x) > 1e-6) {
+        simCtx.fillStyle = "#64748b"; simCtx.font = "11px 'Times New Roman',serif"; simCtx.textAlign = "center";
+        const oy = Math.min(sH - pad, Math.max(pad, sy(0)));
+        simCtx.fillText(String(x).replace("-", "−"), px, oy + 14);
+      }
+    }
+    for (let y = Math.ceil(cfg.yMin / yStep) * yStep; y <= cfg.yMax; y += yStep) {
+      const py = sy(y);
+      simCtx.beginPath(); simCtx.moveTo(pad, py); simCtx.lineTo(sW - pad, py); simCtx.stroke();
+      if (Math.abs(y) > 1e-6) {
+        simCtx.fillStyle = "#64748b"; simCtx.font = "11px 'Times New Roman',serif"; simCtx.textAlign = "right";
+        const ox = Math.min(sW - pad, Math.max(pad, sx(0)));
+        simCtx.fillText(String(y).replace("-", "−"), ox - 6, py + 4);
+      }
+    }
+
+    simCtx.strokeStyle = "#1e293b"; simCtx.lineWidth = 1.4;
+    const ox = sx(0), oy = sy(0);
+    if (oy >= pad && oy <= sH - pad) {
+      simCtx.beginPath(); simCtx.moveTo(pad - 6, oy); simCtx.lineTo(sW - pad + 10, oy); simCtx.stroke();
+      simCtx.fillStyle = "#1e293b"; simCtx.font = "italic 14px 'Times New Roman',serif"; simCtx.textAlign = "left";
+      simCtx.fillText("x", sW - pad + 12, oy + 5);
+    }
+    if (ox >= pad && ox <= sW - pad) {
+      simCtx.beginPath(); simCtx.moveTo(ox, sH - pad + 6); simCtx.lineTo(ox, pad - 10); simCtx.stroke();
+      simCtx.fillStyle = "#1e293b"; simCtx.font = "italic 14px 'Times New Roman',serif"; simCtx.textAlign = "center";
+      simCtx.fillText("y", ox, pad - 16);
+    }
+
+    simCtx.save();
+    simCtx.beginPath(); simCtx.rect(pad, pad, sW - 2 * pad, sH - 2 * pad); simCtx.clip();
+
+    if ($("chkAsym").checked) {
+      simCtx.setLineDash([6, 4]); simCtx.strokeStyle = "#d97706"; simCtx.lineWidth = 1.4;
+      cfg.asymV.forEach(xv => { simCtx.beginPath(); simCtx.moveTo(sx(xv), pad); simCtx.lineTo(sx(xv), sH - pad); simCtx.stroke(); });
+      cfg.asymH.forEach(yv => { simCtx.beginPath(); simCtx.moveTo(pad, sy(yv)); simCtx.lineTo(sW - pad, sy(yv)); simCtx.stroke(); });
+      cfg.asymO.forEach(ln => {
+        simCtx.beginPath();
+        simCtx.moveTo(sx(cfg.xMin), sy(ln.m * cfg.xMin + ln.b));
+        simCtx.lineTo(sx(cfg.xMax), sy(ln.m * cfg.xMax + ln.b));
+        simCtx.stroke();
+      });
+      simCtx.setLineDash([]);
+    }
+
+    simCtx.strokeStyle = "#2563eb"; simCtx.lineWidth = 2.6; simCtx.beginPath();
+    const steps = 320, dx = (cfg.xMax - cfg.xMin) / steps;
+    let pen = false, prevY = null;
+    for (let i = 0; i <= steps; i++) {
+      const x = cfg.xMin + i * dx;
+      const y = cfg.f(x);
+      const nearV = cfg.asymV.some(xv => Math.abs(x - xv) < dx * 0.7);
+      if (nearV || !Number.isFinite(y) || Math.abs(y) > 4 * (cfg.yMax - cfg.yMin) + 200) {
+        pen = false; prevY = null; continue;
+      }
+      if (prevY !== null && Math.abs(y - prevY) > (cfg.yMax - cfg.yMin) * 0.8) pen = false;
+      const px = sx(x), py = sy(y);
+      if (!pen) { simCtx.moveTo(px, py); pen = true; } else simCtx.lineTo(px, py);
+      prevY = y;
+    }
+    simCtx.stroke();
+
+    const y0 = cfg.f(simXVal), m0 = cfg.df(simXVal);
+    if ($("chkTang").checked && Number.isFinite(y0) && Number.isFinite(m0) && Math.abs(m0) < 1e4) {
+      simCtx.strokeStyle = "#e11d48"; simCtx.lineWidth = 1.8;
+      const span = (cfg.xMax - cfg.xMin) * 0.25;
+      simCtx.beginPath();
+      simCtx.moveTo(sx(simXVal - span), sy(y0 - m0 * span));
+      simCtx.lineTo(sx(simXVal + span), sy(y0 + m0 * span));
+      simCtx.stroke();
+    }
+
+    if ($("chkExt").checked) {
+      cfg.extrema.forEach(pt => {
+        const px = sx(pt.x), py = sy(pt.y);
+        simCtx.fillStyle = "#059669";
+        simCtx.beginPath(); simCtx.arc(px, py, 5, 0, Math.PI * 2); simCtx.fill();
+        simCtx.fillStyle = "#065f46"; simCtx.font = "bold 11.5px 'Segoe UI',sans-serif"; simCtx.textAlign = "left";
+        simCtx.fillText(pt.lbl, px + 8, py - 8);
+      });
+    }
+
+    if (Number.isFinite(y0)) {
+      const px = sx(simXVal), py = sy(y0);
+      simCtx.setLineDash([3, 3]); simCtx.strokeStyle = "#94a3b8"; simCtx.lineWidth = 1;
+      simCtx.beginPath(); simCtx.moveTo(px, oy); simCtx.lineTo(px, py); simCtx.lineTo(ox, py); simCtx.stroke();
+      simCtx.setLineDash([]);
+      simCtx.fillStyle = "#e11d48";
+      simCtx.beginPath(); simCtx.arc(px, py, 7, 0, Math.PI * 2); simCtx.fill();
+      simCtx.strokeStyle = "#fff"; simCtx.lineWidth = 2; simCtx.stroke();
+    }
+    simCtx.restore();
+  }
+
+  function loadSimFunc(key) {
+    curKey = key;
+    const cfg = SIM_FUNCS[key];
+    const sl = $("simX");
+    sl.min = cfg.sMin; sl.max = cfg.sMax; sl.step = (cfg.sMax - cfg.sMin) / 200;
+    simXVal = cfg.sVal; sl.value = simXVal;
+    const infoBox = $("simInfo");
+    infoBox.innerHTML = `<p style="margin-bottom:6px"><b>Hàm số:</b> ${cfg.title}</p><p>${cfg.info}</p>`;
+    typeset(infoBox); renderSim();
+  }
+
+  $("simFunc").addEventListener("change", e => loadSimFunc(e.target.value));
+  $("simX").addEventListener("input", e => { simXVal = +e.target.value; renderSim(); });
+  ["chkAsym", "chkTang", "chkExt"].forEach(id => $(id).addEventListener("change", renderSim));
+
+  function updateSimFromPointer(e) {
+    const rect = simCv.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const cfg = SIM_FUNCS[curKey];
+    const { ix } = simMap();
+    simXVal = Math.max(cfg.sMin, Math.min(cfg.sMax, ix(px)));
+    $("simX").value = simXVal; renderSim();
+  }
+  simCv.addEventListener("pointerdown", e => { dragging = true; simCv.setPointerCapture(e.pointerId); updateSimFromPointer(e); });
+  simCv.addEventListener("pointermove", e => { if (dragging) updateSimFromPointer(e); });
+  simCv.addEventListener("pointerup", () => { dragging = false; });
+  new ResizeObserver(resizeSim).observe($("simStage"));
+
+  let teacherUnlocked = false;
+  $("btnUnlockTeacher").addEventListener("click", () => {
+    if ($("pinInput").value.trim() === TEACHER_PIN) {
+      teacherUnlocked = true;
+      $("teacherLock").style.display = "none";
+      $("teacherPanel").style.display = "block";
+      $("pinError").style.display = "none";
+      renderTeacherTable();
+    } else $("pinError").style.display = "block";
+  });
+  $("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("btnUnlockTeacher").click(); });
+  $("btnLockTeacher").addEventListener("click", () => {
+    teacherUnlocked = false;
+    $("teacherPanel").style.display = "none";
+    $("teacherLock").style.display = "block";
+    $("pinInput").value = "";
+  });
+
+  function renderTeacherTable() {
+    const subs = lsGet(STORAGE_KEY_SUBS, []);
+    const q = $("teacherSearch").value.trim().toLowerCase();
+    const filtered = subs.filter(s =>
+      s.name.toLowerCase().includes(q) || s.cls.toLowerCase().includes(q) || s.stId.toLowerCase().includes(q)
+    );
+    $("kpiTotal").textContent = subs.length;
+    if (subs.length > 0) {
+      const totals = subs.map(s => s.score.total);
+      $("kpiAvg").textContent = fmt(totals.reduce((a, b) => a + b, 0) / totals.length);
+      $("kpiMax").textContent = fmt(Math.max(...totals));
+      $("kpiMin").textContent = fmt(Math.min(...totals));
+    } else {
+      $("kpiAvg").textContent = $("kpiMax").textContent = $("kpiMin").textContent = "–";
+    }
+    const tb = $("teacherTableBody");
+    if (filtered.length === 0) {
+      tb.innerHTML = `<tr><td colspan="10" style="padding:18px;color:var(--muted)">Chưa có bài nộp nào. Học sinh nộp bài ở tab <b>Làm bài kiểm tra</b>, hoặc cô/thầy dán mã bài nộp ở khung trên.</td></tr>`;
+      return;
+    }
+    tb.innerHTML = filtered.map((s, idx) => {
+      const dt = new Date(s.submittedAt);
+      const dtStr = isNaN(dt.getTime()) ? "–" : dt.toLocaleString("vi-VN", { hour12: false });
+      return `<tr>
+        <td>${idx + 1}</td>
+        <td class="left"><b>${s.name}</b><br><small style="color:var(--muted)">${dtStr}</small></td>
+        <td>${s.cls}</td>
+        <td>${s.stId}</td>
+        <td>${fmt(s.score.s1)}</td>
+        <td>${fmt(s.score.s2)}</td>
+        <td>${fmt(s.score.s3)}</td>
+        <td><b style="color:var(--accent)">${fmt(s.score.total)}</b></td>
+        <td>${formatClock(s.timeSpentSec || 0)}</td>
+        <td>
+          <button type="button" class="outline" style="padding:4px 8px;font-size:0.78rem" data-view-sub="${s.id}">Xem bài</button>
+          <button type="button" class="secondary" style="padding:4px 8px;font-size:0.78rem" data-del-sub="${s.id}">Xoá</button>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  $("teacherSearch").addEventListener("input", renderTeacherTable);
+  $("teacherTableBody").addEventListener("click", e => {
+    const vBtn = e.target.closest("button[data-view-sub]");
+    if (vBtn) {
+      const s = lsGet(STORAGE_KEY_SUBS, []).find(x => x.id === vBtn.dataset.viewSub);
+      if (!s) return;
+      const g = gradeAnswers(s.answers);
+      const p1Chips = P1.map(q => { const d = g.details.p1[q.id]; return `<span class="detail-chip ${d.ok ? 'ok' : 'bad'}">C${q.num}: ${d.ok ? '✓' : '✗'}</span>`; }).join("");
+      const p2Chips = P2.map(q => { const d = g.details.p2[q.id]; return `<span class="detail-chip ${d.count === 4 ? 'ok' : (d.count === 0 ? 'bad' : 'mid')}">C${q.num}: ${d.count}/4 (+${fmt(d.pts)})</span>`; }).join("");
+      const p3Chips = P3.map(q => { const d = g.details.p3[q.id]; return `<span class="detail-chip ${d.ok ? 'ok' : 'bad'}">C${q.num}: ${d.raw || '–'} ${d.ok ? '✓' : '✗'}</span>`; }).join("");
+      openModal(`Chi tiết bài làm: ${s.name} (${s.cls})`, `
+        <p style="margin-bottom:8px">Tổng điểm: <b style="color:var(--ok);font-size:1.15rem">${fmt(g.total)} / 10</b> &nbsp;·&nbsp; Thời gian: <b>${formatClock(s.timeSpentSec || 0)}</b></p>
+        <p style="font-weight:700;font-size:0.84rem;margin:8px 0 4px">Phần I (${fmt(g.s1)}đ):</p><div>${p1Chips}</div>
+        <p style="font-weight:700;font-size:0.84rem;margin:10px 0 4px">Phần II (${fmt(g.s2)}đ):</p><div>${p2Chips}</div>
+        <p style="font-weight:700;font-size:0.84rem;margin:10px 0 4px">Phần III (${fmt(g.s3)}đ):</p><div>${p3Chips}</div>
+      `, [{ label: "Đóng", cls: "secondary" }]);
+      return;
+    }
+    const dBtn = e.target.closest("button[data-del-sub]");
+    if (dBtn) {
+      lsSet(STORAGE_KEY_SUBS, lsGet(STORAGE_KEY_SUBS, []).filter(x => x.id !== dBtn.dataset.delSub));
+      renderTeacherTable(); showToast("Đã xoá bài nộp.");
+    }
+  });
+
+  $("btnImportCodes").addEventListener("click", () => {
+    const raw = $("importCodes").value.trim();
+    if (!raw) { $("importMsg").textContent = "Chưa có mã nào để nhập."; return; }
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const subs = lsGet(STORAGE_KEY_SUBS, []);
+    let ok = 0, bad = 0;
+    lines.forEach(line => {
+      try { subs.unshift(decodeSub(line)); ok++; } catch (err) { bad++; }
+    });
+    lsSet(STORAGE_KEY_SUBS, subs); renderTeacherTable();
+    $("importMsg").textContent = `Đã nhập ${ok} bài hợp lệ${bad ? `, ${bad} dòng lỗi` : ""}.`;
+    if (ok > 0) $("importCodes").value = "";
+  });
+
+  $("btnExportCSV").addEventListener("click", () => {
+    const subs = lsGet(STORAGE_KEY_SUBS, []);
+    if (subs.length === 0) { showToast("Chưa có dữ liệu để xuất CSV."); return; }
+    const headers = ["STT", "Họ và tên", "Lớp", "Mã HS", "Phần I (3,0đ)", "Phần II (4,0đ)", "Phần III (3,0đ)", "Tổng điểm (10,0đ)", "Thời gian", "Ngày nộp"];
+    const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = subs.map((s, i) => [
+      i + 1, s.name, s.cls, s.stId,
+      fmt(s.score.s1), fmt(s.score.s2), fmt(s.score.s3), fmt(s.score.total),
+      formatClock(s.timeSpentSec || 0),
+      new Date(s.submittedAt).toLocaleString("vi-VN", { hour12: false })
+    ].map(esc).join(","));
+    const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "bang-diem-toan-12-gk1-hiep-thanh.csv";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    showToast("Đã tải file CSV bảng điểm!");
+  });
+
+  $("btnSeedDemo").addEventListener("click", () => {
+    const subs = lsGet(STORAGE_KEY_SUBS, []);
+    const demo1Ans = {
+      p1: { p1_1: 1, p1_2: 1, p1_3: 0, p1_4: 2, p1_5: 2, p1_6: 2, p1_7: 2, p1_8: 0, p1_9: 1, p1_10: 2, p1_11: 3, p1_12: 2 },
+      p2: {
+        p2_1: { a: true, b: false, c: true, d: true },
+        p2_2: { a: true, b: true, c: true, d: true },
+        p2_3: { a: false, b: false, c: true, d: true },
+        p2_4: { a: true, b: false, c: true, d: true }
+      },
+      p3: { p3_1: "6", p3_2: "7", p3_3: "-6", p3_4: "27", p3_5: "2", p3_6: "5" }
+    };
+    const demo2Ans = {
+      p1: { p1_1: 1, p1_2: 1, p1_3: 3, p1_4: 2, p1_5: 3, p1_6: 2, p1_7: 2, p1_8: 0, p1_9: 1, p1_10: 2, p1_11: 3, p1_12: 0 },
+      p2: {
+        p2_1: { a: true, b: true, c: true, d: true },
+        p2_2: { a: true, b: true, c: true, d: false },
+        p2_3: { a: false, b: false, c: true, d: true },
+        p2_4: { a: true, b: true, c: true, d: true }
+      },
+      p3: { p3_1: "6", p3_2: "14", p3_3: "-6", p3_4: "27", p3_5: "2", p3_6: "5" }
+    };
+    subs.unshift(
+      { id: "demo_" + Date.now() + "1", name: "Nguyễn Minh Anh (mẫu)", cls: "12A", stId: "01", timeSpentSec: 3420, submittedAt: new Date().toISOString(), answers: demo1Ans, score: gradeAnswers(demo1Ans) },
+      { id: "demo_" + Date.now() + "2", name: "Trần Quốc Bảo (mẫu)", cls: "12A", stId: "08", timeSpentSec: 4105, submittedAt: new Date().toISOString(), answers: demo2Ans, score: gradeAnswers(demo2Ans) }
+    );
+    lsSet(STORAGE_KEY_SUBS, subs); renderTeacherTable();
+    showToast("Đã nạp 2 bài nộp mẫu để thử tính năng!");
+  });
+
+  $("btnClearSubs").addEventListener("click", () => {
+    openModal("Xoá toàn bộ bảng điểm?", "Hành động này sẽ xoá tất cả bài nộp đang lưu trên trình duyệt này.", [
+      { label: "Huỷ", cls: "secondary" },
+      { label: "Xoá tất cả", cls: "danger", onClick: () => {
+        lsSet(STORAGE_KEY_SUBS, []); renderTeacherTable(); showToast("Đã xoá toàn bộ bài nộp.");
+      }}
+    ]);
+  });
+
+  setTimeout(() => { if (!(window.MathJax && MathJax.typesetPromise)) $("mjNotice").style.display = "block"; }, 8000);
+
+  renderExam();
+  renderPractice();
+  loadSimFunc("p1c1");
+  if (examState.started && !examState.submitted) startTimer();
+})();
+</script>
+</body>
+</html>
